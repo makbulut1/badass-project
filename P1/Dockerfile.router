@@ -18,7 +18,8 @@ RUN mkdir -p /var/run/frr && \
     touch /etc/frr/zebra.conf /etc/frr/bgpd.conf /etc/frr/ospfd.conf /etc/frr/isisd.conf /etc/frr/vtysh.conf && \
     chown -R frr:frr /etc/frr/ /var/run/frr/
 
-RUN echo '#!/bin/ash' > /usr/lib/frr/docker-start && \
+RUN echo '#!/bin/bash' > /usr/lib/frr/docker-start && \
+    echo 'tail -f /dev/null &' >> /usr/lib/frr/docker-start && \
     echo '/usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000' >> /usr/lib/frr/docker-start && \
     echo '/usr/lib/frr/bgpd -d -F traditional -A 127.0.0.1' >> /usr/lib/frr/docker-start && \
     echo '/usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1' >> /usr/lib/frr/docker-start && \
