@@ -1,0 +1,16 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Dockerfile.host                                    :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: makbulut <makbulut@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/04/25 20:54:02 by makbulut          #+#    #+#              #
+#    Updated: 2026/04/25 21:04:47 by makbulut         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+FROM alpine:latest
+RUN apk update && apk add --no-cache busybox tini
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["sh"]
