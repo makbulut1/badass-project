@@ -1,14 +1,25 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    h2.sh                                              :+:      :+:    :+:    #
+#    _makbulut-1_host                                   :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
 #    By: makbulut <makbulut@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/04/25 22:30:36 by makbulut          #+#    #+#              #
-#    Updated: 2026/04/25 22:31:12 by makbulut         ###   ########.fr        #
+#    Created: 2026/04/27 21:55:20 by makbulut          #+#    #+#              #
+#    Updated: 2026/04/27 21:55:20 by makbulut         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-ip addr add 30.1.1.2/24 dev eth1
+FROM alpine:latest
 
+RUN apk update && apk add --no-cache busybox tini
+
+RUN mkdir -p /usr/lib/frr
+
+RUN echo '#!/bin/ash' > /usr/lib/frr/docker-start && \
+    echo 'ip addr add 30.1.1.1/24 dev eth1' >> /usr/lib/frr/docker-start && \
+    echo 'exec /bin/sh' >> /usr/lib/frr/docker-start && \
+    chmod +x /usr/lib/frr/docker-start
+
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["/usr/lib/frr/docker-start"]
