@@ -19,11 +19,13 @@ RUN mkdir -p /var/run/frr && \
     chown -R frr:frr /etc/frr/ /var/run/frr/
 
 RUN echo '#!/bin/ash' > /usr/lib/frr/docker-start && \
+    echo 'ip link set eth0 up' >> /usr/lib/frr/docker-start && \
     echo 'ip addr add 10.1.1.2/24 dev eth0' >> /usr/lib/frr/docker-start && \
     echo 'ip link add vxlan10 type vxlan id 10 dev eth0 remote 10.1.1.1 local 10.1.1.2 dstport 4789' >> /usr/lib/frr/docker-start && \
     echo 'ip link set vxlan10 up' >> /usr/lib/frr/docker-start && \
     echo 'ip link add br0 type bridge' >> /usr/lib/frr/docker-start && \
     echo 'ip link set br0 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth1 up' >> /usr/lib/frr/docker-start && \
     echo 'ip link set eth1 master br0' >> /usr/lib/frr/docker-start && \
     echo 'ip link set vxlan10 master br0' >> /usr/lib/frr/docker-start && \
     echo '/usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000' >> /usr/lib/frr/docker-start && \

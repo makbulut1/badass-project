@@ -1,0 +1,27 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    _makbulut-1_s                                      :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: makbulut <makbulut@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/05/07 20:31:49 by makbulut          #+#    #+#              #
+#    Updated: 2026/05/07 20:34:25 by makbulut         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+FROM alpine:latest
+RUN apk update && apk add --no-cache busybox tini
+RUN mkdir -p /usr/lib/frr
+RUN echo '#!/bin/ash' > /usr/lib/frr/docker-start && \
+    echo 'ip link add br0 type bridge' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set br0 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth0 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth1 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth0 master br0' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth1 master br0' >> /usr/lib/frr/docker-start && \
+    echo 'exec /bin/sh' >> /usr/lib/frr/docker-start && \
+    chmod +x /usr/lib/frr/docker-start
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["/usr/lib/frr/docker-start"]
+
