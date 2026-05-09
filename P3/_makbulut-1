@@ -1,0 +1,45 @@
+FROM alpine:latest
+RUN apk update && apk add --no-cache frr busybox tini
+RUN mkdir -p /var/run/frr && chown -R frr:frr /var/run/frr/
+
+# Konfigürasyonları doğrudan içeri gömüyoruz (Baking)
+RUN echo 'zebra=yes' > /etc/frr/daemons && \
+    echo 'bgpd=yes' >> /etc/frr/daemons && \
+    echo 'ospfd=yes' >> /etc/frr/daemons && \
+    echo 'staticd=yes' >> /etc/frr/daemons
+
+RUN echo 'hostname _makbulut-1' > /etc/frr/frr.conf && \
+    echo 'password zebra' >> /etc/frr/frr.conf && \
+    echo 'router bgp 65000' >> /etc/frr/frr.conf && \
+    echo ' bgp router-id 1.1.1.1' >> /etc/frr/frr.conf && \
+    echo ' neighbor VTEP peer-group' >> /etc/frr/frr.conf && \
+    echo ' neighbor VTEP remote-as 65000' >> /etc/frr/frr.conf && \
+    echo ' neighbor VTEP update-source lo' >> /etc/frr/frr.conf && \
+    echo ' neighbor VTEP route-reflector-client' >> /etc/frr/frr.conf && \
+    echo ' neighbor 2.2.2.2 peer-group VTEP' >> /etc/frr/frr.conf && \
+    echo ' neighbor 3.3.3.3 peer-group VTEP' >> /etc/frr/frr.conf && \
+    echo ' neighbor 4.4.4.4 peer-group VTEP' >> /etc/frr/frr.conf && \
+    echo ' !' >> /etc/frr/frr.conf && \
+    echo ' address-family l2vpn evpn' >> /etc/frr/frr.conf && \
+    echo '  neighbor VTEP activate' >> /etc/frr/frr.conf && \
+    echo '  neighbor VTEP advertise-all-vni' >> /etc/frr/frr.conf && \
+    echo ' exit-address-family' >> /etc/frr/frr.conf && \
+    echo '!' >> /etc/frr/frr.conf && \
+    echo 'router ospf' >> /etc/frr/frr.conf && \
+    echo ' network 10.1.1.0/24 area 0' >> /etc/frr/frr.conf && \
+    echo ' network 1.1.1.1/32 area 0' >> /etc/frr/frr.conf
+
+RUN chown -R frr:frr /etc/frr/
+
+RUN echo '#!/bin/ash' > /usr/lib/frr/docker-start && \
+    echo 'ip link set eth0 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth1 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip link set eth2 up' >> /usr/lib/frr/docker-start && \
+    echo 'ip addr add 10.1.1.1/24 dev eth0' >> /usr/lib/frr/docker-start && \
+    echo 'ip addr add 1.1.1.1/32 dev lo' >> /usr/lib/frr/docker-start && \
+    echo '/usr/lib/frr/frrinit.sh start' >> /usr/lib/frr/docker-start && \
+    echo 'exec /bin/sh' >> /usr/lib/frr/docker-start && \
+    chmod +x /usr/lib/frr/docker-start
+
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["/usr/lib/frr/docker-start"]

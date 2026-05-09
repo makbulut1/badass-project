@@ -78,23 +78,55 @@ function test_p1() {
 function test_p2() {
     echo -e "${GREEN}========== P2 TEST STAGE (VXLAN) ==========${NC}"
 
-    for img in _makbulut-1_host _makbulut-2_host _makbulut-1_g _makbulut-2_g _makbulut-1_s; do
+    for img in _makbulut-1_host _makbulut-2_host _makbulut-1_g _makbulut-2_g _makbulut-1_s _makbulut-2_s; do
         build_image "P2" "$img"
     done
 
     echo ""
-    echo -e "${BLUE}[TEST] Validating Gateway 1 (makbulut-1_g)...${NC}"
+    echo -e "${BLUE}[TEST] Validating Gateway 1 (routeur_makbulut-1)...${NC}"
     $DOCKER rm -f p2_test_g1 >/dev/null 2>&1
-    $DOCKER run -dit --privileged --name p2_test_g1 makbulut-1_g
-    sleep 3
+    $DOCKER run -dit --privileged --name p2_test_g1 routeur_makbulut-1
+    sleep 5
     echo -e "${BLUE}--- ip addr ---${NC}"
-    $DOCKER exec p2_test_g1 ip addr show
+    $DOCKER exec p2_test_g1 ip addr
     echo -e "${BLUE}--- ps output ---${NC}"
     $DOCKER exec p2_test_g1 ps
     echo -e "${BLUE}---------------${NC}"
     $DOCKER rm -f p2_test_g1 >/dev/null 2>&1
 
     echo -e "${GREEN}========== P2 COMPLETE ==========${NC}"
+}
+
+function test_p3() {
+    echo -e "${GREEN}========== P3 TEST STAGE (BGP-EVPN) ==========${NC}"
+
+    # P3 İmaj listesi (Görseldeki tam liste)
+    local p3_images=(
+        "_makbulut-1" "_makbulut-1_host"
+        "_makbulut-2" "_makbulut-2_host"
+        "_makbulut-3" "_makbulut-3_host"
+        "_makbulut-4"
+    )
+
+    for img in "${p3_images[@]}"; do
+        build_image "P3" "$img"
+    done
+
+    echo ""
+    echo -e "${BLUE}[TEST] Validating Router 1 (routeur_makbulut-1)...${NC}"
+    # Not: P3'te router_makbulut-1 olarak tag'lenecek
+    local test_container="p3_test_r1"
+    $DOCKER rm -f $test_container >/dev/null 2>&1
+    $DOCKER run -dit --privileged --name $test_container routeur_makbulut-1
+    sleep 5
+    echo -e "${BLUE}--- FRR Status ---${NC}"
+    $DOCKER exec $test_container vtysh -c "show version"
+    echo -e "${BLUE}--- IP Routes ---${NC}"
+    $DOCKER exec $test_container ip route
+    echo -e "${BLUE}-----------------${NC}"
+    $DOCKER rm -f $test_container >/dev/null 2>&1
+
+    echo -e "${GREEN}========== P3 COMPLETE ==========${NC}"
 }
 
 # Ana Mantık
@@ -105,12 +137,15 @@ case "$1" in
     p2)
         test_p2
         ;;
+    p3)
+        test_p3
+        ;;
     clean)
         echo -e "${RED}Cleaning all test containers...${NC}"
-        $DOCKER rm -f $($DOCKER ps -aq --filter "name=p1_test" --filter "name=p2_test") >/dev/null 2>&1
+        $DOCKER rm -f $($DOCKER ps -aq --filter "name=p1_test" --filter "name=p2_test" --filter "name=p3_test") >/dev/null 2>&1
         echo -e "${GREEN}Done.${NC}"
         ;;
     *)
-        echo "Usage: $0 {p1|p2|clean}"
+        echo "Usage: $0 {p1|p2|p3|clean}"
         exit 1
 esac
