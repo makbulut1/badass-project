@@ -197,7 +197,7 @@ vtysh -c "show version"
     <img src="_images/09_image.png" width="50%" style="; border-radius:12px;">
 </p>
 
-3. There should beNo IP address assigned. Confirm it:
+3. There should be no IP address assigned. Confirm it:
 
 ``` bash
 ip a
@@ -209,3 +209,7 @@ ip a
 
 
 ### What we did so far?
+
+For this part our main goal is to understand what is GNS3 and how we can use it. Firstly we create our docker images that we will use inside of the GNS3. To run this containers, we build that images and then imported them into GNS3. We started these nodes in GNS3 and confirmed they are working successfully.
+
+We didn't connect these nodes to eachothers yet. We will do it in part 2. Let's continue with next part.
