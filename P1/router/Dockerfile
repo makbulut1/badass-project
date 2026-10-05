@@ -2,6 +2,12 @@ FROM alpine:latest
 
 RUN apk update && apk add --no-cache frr busybox tini iproute2 bridge-utils tcpdump
 
+RUN sed -i \
+    -e 's/^bgpd=no/bgpd=yes/' \
+    -e 's/^ospfd=no/ospfd=yes/' \
+    -e 's/^isisd=no/isisd=yes/' \
+    /etc/frr/daemons
+
 RUN mkdir -p /var/run/frr && \
     touch /etc/frr/zebra.conf /etc/frr/bgpd.conf /etc/frr/ospfd.conf /etc/frr/isisd.conf /etc/frr/vtysh.conf && \
     chown -R frr:frr /etc/frr/ /var/run/frr/
