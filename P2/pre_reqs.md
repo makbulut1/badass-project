@@ -1,4 +1,3 @@
-
 ### OSI Reference Model
 
 The early days of the network terms comes up. There was many different protocol produced by hardware companies. For example IBM was using SNA (System Network Architecture),  Digital was using DECNet (Digital Equipment Corporation Network) and so on.. 
@@ -210,6 +209,14 @@ width="100%" style="; border-radius:12px;">
 
 Network overlays play a very crucial role in modern networking and enable VXLAN to create virtual networks over existing physical infrastructure.
 
+### VTEP
+
+The VXLAN tunnel endpoint (VTEP) is the device that’s responsible for encapsulating and de-encapsulating layer 2 traffic. This device is the connection between the overlay and the underlay network. The VTEP comes in two forms:
+
+- Software (host-based)
+- Hardware (gateway)
+
+
 ### Overlay vs Underlay
 
 VXLAN uses an overlay and underlay network:
@@ -223,14 +230,6 @@ An overlay network is a virtual network that runs on top of a physical underlay 
 The underlay network is simple; its only job is to get packets from A to B. We don’t use any layer 2 here, only layer 3. When we use layer 3, we can use an IGP like OSPF or EIGRP and load balance traffic on redundant links.
 
 Another advantage is that the overlay and underlay network are independent. The overlay network is virtual and requires an underlay network, but whatever changes you make in the overlay network won’t affect the underlay network. You can add and remove links in the underlay network, and as long as your routing protocol can reach the destination, your overlay network will remain unchanged.
-
-### VTEP
-
-The VXLAN tunnel endpoint (VTEP) is the device that’s responsible for encapsulating and de-encapsulating layer 2 traffic. This device is the connection between the overlay and the underlay network. The VTEP comes in two forms:
-
-- Software (host-based)
-- Hardware (gateway)
-
 
 ### VLAN vs. VXLAN 
 
