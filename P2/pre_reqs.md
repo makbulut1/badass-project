@@ -1,3 +1,38 @@
+# Pre Reqs
+
+If our goal is send a package from one device to another we need to understand some concepts. Let's understand how the things are working..
+
+What's the answer for "What is internet?" The simplest answer is "Network communication" right? So two device can communicate if this devices using same protocol. Protocol? What is this protocol? This protocol designed by ISO and called [OSI model](#osi-reference-model)
+
+The important layers in this model are Layer 2 (Data Link) and Layer 3 (Network). [Layer 2](#how-layer-2-works) works with MAC addresses and [Layer 3](#layer-3) works with IP addresses. Let's keep this informations in mind.
+
+In other hand, there are devices able us to connect with other devices. When we want to send any package from source to destination device. How it  can find the correct path to go destination device? In here devices like switch, router, hub, bridge and so on.. helps us.
+
+We need two of them: [switch and router](#what-is-the-difference-between-a-switch-and-a-router). As a basically switch works with MAC addresses and router works with IP addresses. As you learn from above; MAC addresses handled in Layer 2 and IP addresses handled in Layer 3.
+
+The table i want from you to form in your mind is:
+
+
+<p align="center">
+    <img src="_images/11_image.png" width="65%" style="; border-radius:12px;">
+</p>
+
+
+Let's give a small example for how they are working:
+
+``` bash
+- 192.168.1.10
+- 192.168.1.11
+- 192.168.2.10
+```
+
+First and second can comminucate via switch and thirt one can comminucate to others via router. The devices connected to switch they are communicating when they are in the same network and we call it LAN (local area network). If they want to connect to devices in other networks we call it WAN (wide area network). So switch works in LAN router works in WAN.
+
+
+
+
+
+
 ### OSI Reference Model
 
 The early days of the network terms comes up. There was many different protocol produced by hardware companies. For example IBM was using SNA (System Network Architecture),  Digital was using DECNet (Digital Equipment Corporation Network) and so on.. 
