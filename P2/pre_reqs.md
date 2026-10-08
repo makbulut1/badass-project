@@ -1,4 +1,4 @@
-# Pre Reqs
+## Concept
 
 If our goal is send a package from one device to another we need to understand some concepts. Let's understand how the things are working..
 
@@ -28,10 +28,41 @@ Let's give a small example for how they are working:
 
 First and second can comminucate via switch and thirt one can comminucate to others via router. The devices connected to switch they are communicating when they are in the same network and we call it LAN (local area network). If they want to connect to devices in other networks we call it WAN (wide area network). So switch works in LAN router works in WAN.
 
+LAN devices setted in same broadcast domain which is allow all of them to comminucate with each other. But what if we don't want this? Let's say if switch will send a request to network why all devices will get this request? Isn't will make extra process? Or why one device in the network can send a request to a any other device if they shouldn't comminucate? Wouldn't it be better for the network to operate within a specific set of regulations?
+
+The answer is [YES](#lan-local-area-network-vlan-virtual-local-area-network) and we call it VLAN (virtual local area network). With VLAN we can seperate devices in different groups. For example if we have 10 devices in network. We can put 5 of them to group A and rest 5 of them group B. So after this change even all devices in same network in the reality, devices in different group they will not know about other group devices exsistence. Why is this? Because as in the name VLAN (V=virtual) we add virtual layer in this network. In the physically exsistence, are they in same network ? Yes. Do they know about it? No. Can any device send a request to any device in other group? No. Who manage all the traffic in this network ? Switch. Switch knows which device in which group. Because all group in network have their tag. And we call it [VLAN tag](#vlan-tagging). Imagine like this:
+
+<p align="center">
+    <img src="_images/06_image.png" width="50%" style="; border-radius:12px;">
+</p>
+
+<i>(VLAN1 and VLAN2 in images are our VLAN tag names.)</i>
+
+What we did so far in the above with switch and VLAN is for LAN and works on Layer 2. And this VLAN process can works on 2^12 devices (equals to 4096). If we have small company then this concept will be enough but what about if you have huge company like data center or cloud? This number will not be enough right? And also you can use VLAN in LAN when you have switches. But in big networks you need router also. So [this requirements](#what-is-vxlan-virtual-extensible-local-area-networks-is-it-necessity) points to new term "VXLAN".
+
+[VXLAN](#how-does-vxlan-work) (virtual extensible loval area network) can works on 2^24 devices (equals to 16 million). This number quite enough. But while VLAN works on Layer 2 VXLAN can work on Layer 2 and 3. More than this we will descibe it as: VXLAN operates at Layer 2 over Layer 3. It's important to understand this part. Let's over it.
+
+What's the main goal of VXLAN? It can connect devices with router in layer 3 while they are in different networks (different locations) but it makes these machines operate as if they were on the same network! For example: PC1 in A city and PC2 in a B city. In the reality they are in different network but with VXLAN they assume that they are in same network. But how is this possible?
+
+VXLAN using tunelling process. This proccess handled by [VTEP](#vtep) devices.
 
 
+## Quick Links
+
+- [OSI Reference Model](#osi-reference-model)
+- [How Layer 2 works?](#how-layer-2-works)
+- [When should you use an Industrial Layer 3 switch?](#when-should-you-use-an-industrial-layer-3-switch)
+- [Layer 3](#layer-3)
+- [LAN (Local Area Network) & VLAN (Virtual Local Area Network) ?](#lan-local-area-network-vlan-virtual-local-area-network)
+- [What Is VXLAN (Virtual Extensible Local-Area Networks), Is It Necessity?](#what-is-vxlan-virtual-extensible-local-area-networks-is-it-necessity)
+- [How Does VXLAN Work?](#how-does-vxlan-work)
+- [VTEP](#vtep)
+- [Overlay vs Underlay](#overlay-vs-underlay)
+- [VLAN vs. VXLAN](#vlan-vs-vxlan)
+- [What is the difference between a switch and a router?](#what-is-the-difference-between-a-switch-and-a-router)
 
 
+## Definitions of Terms
 
 ### OSI Reference Model
 
@@ -130,6 +161,7 @@ Instead of a MAC address table, Layer 3 switches use an “ARP table,” which s
     <img src="_images/03_image.png" width="65%" style="; border-radius:12px;">
 </p>
 
+<a id="lan-local-area-network-vlan-virtual-local-area-network"></a>
 ### LAN (Local Area Network) & VLAN (Virtual Local Area Network) ?
 
 Before talking about VLAN, let's start by understanding what a LAN is. A LAN is a network that covers a limited geographical area such as a building, a house, a hospital or a school. The most popular type of LAN is Ethernet LAN.
@@ -179,6 +211,10 @@ A VLAN is a virtual local network, allowing you to divide a single physical netw
 This means you can create mutliple LAN's on a single physical infrastructure, each with it's own broadcast domain. Here, the 2 VLAN's allow seperating devices according to depertmens, even though both are physically connected to the same network.
 
 VLAN allow dividing this enterprise network into distinct logical segments. To do this, you need to configure each port of the switch (called access point) to be part of a VLAN.
+
+### VLAN Tagging
+
+VLAN Tagging is a method used to identify and separate network traffic in Virtual Local Area Networks (VLANs). Defined by the IEEE 802.1Q standard, it adds a VLAN ID to Ethernet frames. This allows network switches to differentiate traffic from multiple VLANs on a single physical connection. VLAN tagging improves network organization, security, and performance by isolating devices into separate logical networks. It is commonly used in industrial automation to segment traffic between HMI, PLC, and other devices.
 
 ### What Is VXLAN (Virtual Extensible Local-Area Networks), Is It Necessity?
 
