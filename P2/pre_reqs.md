@@ -26,11 +26,11 @@ Let's give a small example for how they are working:
 - 192.168.2.10
 ```
 
-First and second can comminucate via switch and thirt one can comminucate to others via router. The devices connected to switch they are communicating when they are in the same network and we call it LAN (local area network). If they want to connect to devices in other networks we call it WAN (wide area network). So switch works in LAN router works in WAN.
+First and second can comminucate via switch and thirt one can comminucate to others via router. The devices connected to switch they are communicating when they are in the same network and we call it LAN (local area network). If they want to connect to devices in other networks we call it WAN (wide area network). A switch primarily connects devices within a Layer 2 network, while a router connects different IP networks.
 
-LAN devices setted in same broadcast domain which is allow all of them to comminucate with each other. But what if we don't want this? Let's say if switch will send a request to network why all devices will get this request? Isn't will make extra process? Or why one device in the network can send a request to a any other device if they shouldn't comminucate? Wouldn't it be better for the network to operate within a specific set of regulations?
+Devices in the same Layer 2 network can belong to the same broadcast domain which is allow all of them to comminucate with each other. But what if we don't want this? Let's say if switch will send a request to network why all devices will get this request? Isn't will make extra process? Or why one device in the network can send a request to a any other device if they shouldn't comminucate? Wouldn't it be better for the network to operate within a specific set of regulations?
 
-The answer is [YES](#lan-local-area-network-vlan-virtual-local-area-network) and we call it VLAN (virtual local area network). With VLAN we can seperate devices in different groups. For example if we have 10 devices in network. We can put 5 of them to group A and rest 5 of them group B. So after this change even all devices in same network in the reality, devices in different group they will not know about other group devices exsistence. Why is this? Because as in the name VLAN (V=virtual) we add virtual layer in this network. In the physically exsistence, are they in same network ? Yes. Do they know about it? No. Can any device send a request to any device in other group? No. Who manage all the traffic in this network ? Switch. Switch knows which device in which group. Because all group in network have their tag. And we call it [VLAN tag](#vlan-tagging). Imagine like this:
+The answer is [YES](#lan-local-area-network-vlan-virtual-local-area-network) and we call it VLAN (virtual local area network). With VLAN we can seperate devices in different groups. For example if we have 10 devices in network. We can put 5 of them to group A and rest 5 of them group B. So after this change even all devices in same network in the reality but with VLANs, devices in different groups are isolated from each other at Layer 2 because each VLAN represents a separate broadcast domain. Why is this? Because as in the name VLAN (V=virtual) we add virtual layer in this network. In the physically exsistence, are they in same network ? Yes. Do they know about it? No. Can any device send a request to any device in other broadcast domain? No. Who manage all the traffic in this network ? Switch. Switch knows which device in which broadcast domain. Because all broadcasts in network have their tag. And we call it [VLAN tag](#vlan-tagging). Imagine like this:
 
 <p align="center">
     <img src="_images/06_image.png" width="50%" style="; border-radius:12px;">
@@ -38,13 +38,27 @@ The answer is [YES](#lan-local-area-network-vlan-virtual-local-area-network) and
 
 <i>(VLAN1 and VLAN2 in images are our VLAN tag names.)</i>
 
-What we did so far in the above with switch and VLAN is for LAN and works on Layer 2. And this VLAN process can works on 2^12 devices (equals to 4096). If we have small company then this concept will be enough but what about if you have huge company like data center or cloud? This number will not be enough right? And also you can use VLAN in LAN when you have switches. But in big networks you need router also. So [this requirements](#what-is-vxlan-virtual-extensible-local-area-networks-is-it-necessity) points to new term "VXLAN".
+What we did so far in the above with switch and VLAN is for LAN and works on Layer 2. The 12-bit VLAN ID field provides up to 4096 VLAN identifiers, with 4094 commonly usable VLAN IDs. If we have small company then this concept will be enough but what about if you have huge company like data center or cloud? This number will not be enough right? And also you can use VLAN in LAN when you have switches. But in big networks you need router also. So [this requirements](#what-is-vxlan-virtual-extensible-local-area-networks-is-it-necessity) points to new term "VXLAN".
 
-[VXLAN](#how-does-vxlan-work) (virtual extensible loval area network) can works on 2^24 devices (equals to 16 million). This number quite enough. But while VLAN works on Layer 2 VXLAN can work on Layer 2 and 3. More than this we will descibe it as: VXLAN operates at Layer 2 over Layer 3. It's important to understand this part. Let's over it.
+[VXLAN](#how-does-vxlan-work) (virtual extensible loval area network) can works on 2^24 (equals to 16 million) possible VXLAN identifiers. This number quite enough. VLAN provides Layer 2 segmentation, while VXLAN creates a Layer 2 overlay network over a Layer 3 IP underlay. It descibe it as: VXLAN operates at Layer 2 over Layer 3. It's important to understand this part! Let's over it.
 
 What's the main goal of VXLAN? It can connect devices with router in layer 3 while they are in different networks (different locations) but it makes these machines operate as if they were on the same network! For example: PC1 in A city and PC2 in a B city. In the reality they are in different network but with VXLAN they assume that they are in same network. But how is this possible?
 
-VXLAN using tunelling process. This proccess handled by [VTEP](#vtep) devices.
+VXLAN using tunelling process. Tunneling means simply: you are creating virtual layer 2 on network. It's calls "overlay". This proccess handled by [VTEP](#vtep) devices. Basically VTEP (VXLAN Tunnel Endpoint) job is when a packages comes from Layer 2, its putting this package into UDP package and adding IP. We call this process encapsulation. Until this converted package arriving the destination (target VTEP) device it proceeds in this manner in the network. When its arrived target VTEP device this UDP discarted and sending to host machin with Layer 2. This discarding proccess called as decapsulation.
+
+There is [two things](#overlay-vs-underlay) in here, when a package comes out from source device to a destination device we need to know whether these two devices can communicate with each other. If they can, the source device can send the packet to the destination.
+
+From the device's point of view, it may look like the destination is directly reachable through the same Layer 2 network. However, we may not care about how the packet physically travels between the source and destination. This virtual view of the network is called the overlay.
+
+In reality, the packet may have to travel through multiple routers and Layer 3 networks before reaching the destination. The physical network that provides this connectivity is called the underlay.
+
+In the overlay, we are mainly concerned with the virtual network and whether the destination can be reached through it. The actual path taken by the packet is handled by the underlay network. Imagine like this:
+
+<p align="center">
+    <img src="_images/12_image.png" width="60%" style="; border-radius:12px;">
+</p>
+
+Here is some terms tried to explained. If you want to read about detailly and more technical language you can continue with below writes.
 
 
 ## Quick Links
