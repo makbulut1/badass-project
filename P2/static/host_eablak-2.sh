@@ -1,0 +1,1 @@
+ifconfig eth1 30.1.1.2 netmask 255.255.255.0 up

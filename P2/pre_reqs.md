@@ -14,7 +14,7 @@ The table i want from you to form in your mind is:
 
 
 <p align="center">
-    <img src="_images/11_image.png" width="65%" style="; border-radius:12px;">
+    <img src="_images/pre/11_image.png" width="65%" style="; border-radius:12px;">
 </p>
 
 
@@ -33,7 +33,7 @@ Devices in the same Layer 2 network can belong to the same broadcast domain whic
 The answer is [YES](#lan-local-area-network-vlan-virtual-local-area-network) and we call it VLAN (virtual local area network). With VLAN we can seperate devices in different groups. For example if we have 10 devices in network. We can put 5 of them to group A and rest 5 of them group B. So after this change even all devices in same network in the reality but with VLANs, devices in different groups are isolated from each other at Layer 2 because each VLAN represents a separate broadcast domain. Why is this? Because as in the name VLAN (V=virtual) we add virtual layer in this network. In the physically exsistence, are they in same network ? Yes. Do they know about it? No. Can any device send a request to any device in other broadcast domain? No. Who manage all the traffic in this network ? Switch. Switch knows which device in which broadcast domain. Because all broadcasts in network have their tag. And we call it [VLAN tag](#vlan-tagging). Imagine like this:
 
 <p align="center">
-    <img src="_images/06_image.png" width="50%" style="; border-radius:12px;">
+    <img src="_images/pre/06_image.png" width="50%" style="; border-radius:12px;">
 </p>
 
 <i>(VLAN1 and VLAN2 in images are our VLAN tag names.)</i>
@@ -55,7 +55,7 @@ In reality, the packet may have to travel through multiple routers and Layer 3 n
 In the overlay, we are mainly concerned with the virtual network and whether the destination can be reached through it. The actual path taken by the packet is handled by the underlay network. Imagine like this:
 
 <p align="center">
-    <img src="_images/12_image.png" width="60%" style="; border-radius:12px;">
+    <img src="_images/pre/12_image.png" width="60%" style="; border-radius:12px;">
 </p>
 
 Here is some terms tried to explained. If you want to read about detailly and more technical language you can continue with below writes.
@@ -96,7 +96,7 @@ In 1984 OSI (Open Systems Interconnection) Model is a conceptual framework creat
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/00_image.png" 
+src="_images/pre/00_image.png" 
 width="100%" style="; border-radius:12px;">
 </td>
 
@@ -120,7 +120,7 @@ So a Layer 2 switch transfers data based on known MAC addresses. But how does it
 <tr>
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/01_image.png" 
+src="_images/pre/01_image.png" 
 width="100%" style="; border-radius:10px;">
 </td>
 
@@ -154,7 +154,7 @@ This reveals new network management challenges, and also raises new issues in da
 
 <td width="35%" align="center" style="text-align:center;">
 <img 
-src="_images/02_image.png" 
+src="_images/pre/02_image.png" 
 width="100%" style="; border-radius:10px;">
 </td>
 
@@ -172,7 +172,7 @@ Routing, forwarding data based on Layer 3 information, is traditionally performe
 Instead of a MAC address table, Layer 3 switches use an “ARP table,” which shows both MAC and IP addresses. Examining both addresses, the Layer 3 switch will either forward the packet like a Layer 2 switch, or route it according to a routing protocol such as RIP, OSPF, or static routes.
 
 <p align="center">
-    <img src="_images/03_image.png" width="65%" style="; border-radius:12px;">
+    <img src="_images/pre/03_image.png" width="65%" style="; border-radius:12px;">
 </p>
 
 <a id="lan-local-area-network-vlan-virtual-local-area-network"></a>
@@ -184,7 +184,7 @@ Before talking about VLAN, let's start by understanding what a LAN is. A LAN is 
 <tr>
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/04_image.png" 
+src="_images/pre/04_image.png" 
 width="100%" style="; border-radius:10px;">
 </td>
 
@@ -206,13 +206,13 @@ However, we want to have a dedicated local network with machines reserved for th
 <tr>
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/05_image.png" 
+src="_images/pre/05_image.png" 
 width="100%" style="; border-radius:10px;">
 </td>
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/06_image.png" 
+src="_images/pre/06_image.png" 
 width="100%" style="; border-radius:10px;">
 </td>
 
@@ -235,7 +235,7 @@ VLAN Tagging is a method used to identify and separate network traffic in Virtua
 It is an extension of layer two VLAN, designed to provide similar functionality as VLAN but with greater scalability and flexibility. VXLAN allows multiple organizations or users to share a single physical network, with each user unable to see the network traffic of any other organization. Essentially, VXLAN is a tunneling technology that establishes a logical tunnel on an IP network between the original network device and the target network device, encapsulating and forwarding packets from the user side through the tunnel.
 
 <p align="center">
-    <img src="_images/07_image.png" width="50%" style="; border-radius:12px;">
+    <img src="_images/pre/07_image.png" width="50%" style="; border-radius:12px;">
 </p>
 
 VXLAN is a tunneling protocol that is established between the source and destination network devices. It works by segmenting the Layer 2 ethernet frames and encapsulating them in UDP Packets (user datagram protocol).
@@ -284,7 +284,7 @@ Virtual eXtensible Local-Area Network also creates overlay networks that allow f
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/08_image.png" 
+src="_images/pre/08_image.png" 
 width="100%" style="; border-radius:12px;">
 </td>
 
@@ -307,7 +307,7 @@ The VXLAN tunnel endpoint (VTEP) is the device that’s responsible for encapsul
 VXLAN uses an overlay and underlay network:
 
 <p align="center">
-    <img src="_images/09_image.png" width="50%" style="; border-radius:12px;">
+    <img src="_images/pre/09_image.png" width="50%" style="; border-radius:12px;">
 </p>
 
 An overlay network is a virtual network that runs on top of a physical underlay network. With VXLAN, the overlay is a layer 2 Ethernet network. The underlay network is a layer 3 IP network. Another name for the underlay network is a transport network.
@@ -336,7 +336,7 @@ A switch connects multiple devices within the same local network (LAN), such as 
 
 
 <p align="center">
-    <img src="_images/10_image.png" width="65%" style="; border-radius:12px;">
+    <img src="_images/pre/10_image.png" width="65%" style="; border-radius:12px;">
 </p>
 
 A router, on the other hand, connects different networks together, such as a home or office LAN to the internet (WAN). It operates at the Network Layer (Layer 3) and uses IP addresses to determine the best path for data to travel between networks. Routers manage traffic between networks, assign IP addresses through DHCP, perform Network Address Translation (NAT) to share one public IP among many devices, and often act as firewalls to protect against external threats.
