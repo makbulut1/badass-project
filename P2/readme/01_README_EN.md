@@ -8,7 +8,7 @@ The aim for this part is discovering VXLAN network. We will do it in two mode: f
 Use your images comes from part 1. Add two of each host and routue. And add one switch (Ethernet switch) from GNS3.
 
 <p align="center">
-    <img src="_images/static/00_image.png" width="50%" style="; border-radius:12px;">
+    <img src="../_images/static/00_image.png" width="50%" style="; border-radius:12px;">
 </p>
 
 <table align="center">
@@ -16,7 +16,7 @@ Use your images comes from part 1. Add two of each host and routue. And add one 
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/01_image.png" 
+src="../_images/static/01_image.png" 
 width="100%" style="; border-radius:12px;">
 <p>Connect cables</p>
 </td>
@@ -25,7 +25,7 @@ width="100%" style="; border-radius:12px;">
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/02_image.png" 
+src="../_images/static/02_image.png" 
 width="100%" style="; border-radius:12px;">
 <p>Start all nodes</p>
 </td>
@@ -42,7 +42,7 @@ Create your VTEP machines, connect them with IP addresses. Connect your host mac
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/03_image.png" 
+src="../_images/static/03_image.png" 
 width="100%" style="; border-radius:12px;">
 <p><a href="static/eablak1-g.sh">Routeur-1</a></p>
 </td>
@@ -50,7 +50,7 @@ width="100%" style="; border-radius:12px;">
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/04_image.png" 
+src="../_images/static/04_image.png" 
 width="100%" style="; border-radius:12px;">
 <p><a href="static/eablak2-g.sh">Routeur-2</a></p>
 </td>
@@ -59,7 +59,7 @@ width="100%" style="; border-radius:12px;">
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/05_image.png" 
+src="../_images/static/05_image.png" 
 width="100%" style="; border-radius:12px;">
 <p><a href="static/host_eablak-1.sh">Host-1</a></p>
 </td>
@@ -67,7 +67,7 @@ width="100%" style="; border-radius:12px;">
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/06_image.png" 
+src="../_images/static/06_image.png" 
 width="100%" style="; border-radius:12px;">
 <p><a href="static/host_eablak-2.sh">Host-2</a></p>
 </td>
@@ -84,7 +84,7 @@ Testing with ping:
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/07_image.png" 
+src="../_images/static/07_image.png" 
 width="100%" style="; border-radius:12px;">
 <p>Routeur to routeur</p>
 </td>
@@ -93,7 +93,7 @@ width="100%" style="; border-radius:12px;">
 
 <td width="50%" align="center" style="text-align:center;">
 <img 
-src="_images/static/08_image.png" 
+src="../_images/static/08_image.png" 
 width="100%" style="; border-radius:12px;">
 <p>Host to host</p>
 </td>
@@ -105,5 +105,5 @@ width="100%" style="; border-radius:12px;">
 Testing with Wireshark:
 
 <p align="center">
-    <img src="_images/static/09_image.png" width="50%" style="; border-radius:12px;">
+    <img src="../_images/static/09_image.png" width="50%" style="; border-radius:12px;">
 </p>

@@ -1,0 +1,43 @@
+Bu dosya, proje içerisindeki kavram ve bilgi yoğunluğundan oluşan karışıklığı önlemek konuları daha anlaşılır kılabilmek adına ön bilgiler içeren ve ingilizce olarak hazırlanan [readme dosyasının](00_README_EN.md) türkçe versiyonu olarak hazırlanmıştır.
+
+Konular belirli kavramları temel düzeyde bilindiğini varsayarak hazırlanmıştır. Bu yüzden belli kısımlarda detaya inilmemiş, yüzeysel bahsedilmiştir. Eksik olunan kısımlar ekstradan araştırılabilir..
+
+
+## Kavramlar
+
+Projenin bu kısmında, bir cihazdan başka bir cihaza veri gönderme işlemi switch ve routeur üzerinden farklı yöntemler ile nasıl gerçekleşiyor sorusuna cevap vereceğiz... Peki bir adım geriye gidersek; bir cihazdan başka bir cihaza "göndereceğimiz paket" kısmındaki paket nedir ya da nasıl iletilir? Öncelikle bu soruyu yanıtlayarak ilerleyelim.
+
+Paket dediğimiz şey aslında 3 temel bileşenden oluşur:
+1. Header
+2. Payload
+3. Trailer
+
+Header, gönderen ve alıcı cihazların IP adresi, paket numarası, protokol türü, yaşam süresi gibi bilgileri içerir. Payload, göndereceğimiz verinin (resim, yazı vb.) kendisidir. Trailer ise hata kontrol kısmı içindir.
+
+Aslında paketin birinci katmanı olan "header" kısmına baktığımızda, paket nedir sorusuyla birlikte nasıl iletilir sorusuna da bir nebze cevap vermiş bulunuyoruz. Veriler en temelde adresleri üzerinden ağ içerisinde yönlendirilirler ve gerekli hedefe ulaştırılırlar. Bu konu hakkındaki detaylı bilgiye yazının ilerleyen kısımlarında değineceğiz. Peki ağ içerisindeki bu yönlendirme sistemi nedir ya da nasıl oluşturulmuştur bir de onu inceleyelim..
+
+İnternet yani network mimarisi ilk oluşmaya başlandığı yıllarda her üretici firma kendi cihazları için farklı bir network oluşturmuştur. Örneğin IBM, SNA (System Network Architecture), ya da Digital DECNet (Digital Equipment Corporation Network) gibi mimariler kullanmaktaydılar. Cihazların kendi aralarındaki iletişim hatasız kurulsa da farklı bir üretici firmanın cihazı ile haberleşme sağlanırken problemler ortaya çıktığı gözlemlenmiş. Bunun sebebi de pek tabii farklı mimarilere sahip olmaları.
+
+Bu problemi önlemek ve tüm cihazların tek bir mimari üzerinden sorunsuz iletişim kurmasını sağlamak adına 1984 yılında ISO (International Organization for Standardization) tarafından <b>OSI (Open Systems Interconnection) modeli</b> geliştirilmiştir.
+
+OSI modeli 7 katmandan oluşmaktadır:
+
+<p align="center">
+    <img src="../_images/pre/00_image.png" width="70%" style="; border-radius:40px;">
+</p>
+
+Sender tarafından bir paket gönderilmek istendiğinden aslında görseldeki gibi 7 katmandan oluşan bir yolu takip ederek (encapsulation) oluşturulur. Daha sonra oluşturulan bu paket yine aynı 7 katmanı ters yönden takip ederek (decapsulation) alıcı yani recipient cihazında çözümlenir. Böylece veri aktarımı gerçekleşmiş olur.
+
+Biz proje bazında bu 7 katmanın her bir katmanı ile tek tek ilgilenmeyeceğiz. Bizim için önemli olan 2. ve 3. katmanlar; Data link (layer 2) ve Network (layer 3). Diğer katmanlar için detaylı bilgi bu proje kapsamında gerekli değildir, tercihe bağlı araştırılabilinir.
+
+<b>Data Link</b> yani Layer 2 katmanının görevi; <b>MAC (Media Access Control)</b> adresleri kullanarak node'dan node'a yani doğrudan bağlı fiziksel bağlantılar arasında güvenli bir şekilde data iletimi sağlamaktır.
+
+Data Link katmanı, ağın aynı seviyesindeki düğümler arasında çerçevelerin (frame'lerin) yerel olarak iletilmesiyle ilgilenir. Yani özetle veriler/paketler <b>LAN</b> dediğimiz local-area-network sınırlarını aşamaz.
+
+LAN, kavramının üzerinden geçmeyi faydalı buluyorum. LAN dediğimiz local area network aslında isminden de anlaşılacağı üzere belirli bir alandaki <b>yerel ağ erişimini</b> tanımlar. Bu alanı fiziksel bir lokasyonda ev ya da ofis ortamı gibi düşünebiliriz. Örneğin bir ofisteki cihazların arasındaki iletişim LAN olarak ayarlanabilir.
+
+Bir LAN ağında node (cihaz), switch, router, kablolar ve kablosuz bağlantılar, NIC's (network interface cards) gibi aygıtlar bulunur.
+
+Yani LAN için es cümle: `Farklı türdeki cihazların bir araya gelmesi ile oluşan yerel (lokal & fiziksel) ağ erişimidir.`
+
+Data Link ise: `LAN seviyesinde sadece MAC adresleri ile çalışan OSI modelinin ikinci katmanıdır.`
