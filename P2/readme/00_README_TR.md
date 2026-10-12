@@ -1,6 +1,6 @@
 Bu dosya, proje içerisindeki kavram ve bilgi yoğunluğundan oluşan karışıklığı önlemek konuları daha anlaşılır kılabilmek adına ön bilgiler içeren ve ingilizce olarak hazırlanan [readme dosyasının](00_README_EN.md) türkçe versiyonu olarak hazırlanmıştır.
 
-Konular belirli kavramları temel düzeyde bilindiğini varsayarak hazırlanmıştır. Bu yüzden belli kısımlarda detaya inilmemiş, yüzeysel bahsedilmiştir. Eksik olunan kısımlar ekstradan araştırılabilir..
+Konular belirli kavramları temel düzeyde bilindiğini varsayarak hazırlanmıştır. Bu yüzden belli kısımlarda detaya inilmemiş, yüzeysel bahsedilmiştir. Eksik olunan kısımlar ekstradan araştırılabilir. Daha derin bilgiler için dökümanlara başvurulabilir..
 
 
 ## Kavramlar
@@ -16,7 +16,7 @@ Header, gönderen ve alıcı cihazların IP adresi, paket numarası, protokol t�
 
 Aslında paketin birinci katmanı olan "header" kısmına baktığımızda, paket nedir sorusuyla birlikte nasıl iletilir sorusuna da bir nebze cevap vermiş bulunuyoruz. Veriler en temelde adresleri üzerinden ağ içerisinde yönlendirilirler ve gerekli hedefe ulaştırılırlar. Bu konu hakkındaki detaylı bilgiye yazının ilerleyen kısımlarında değineceğiz. Peki ağ içerisindeki bu yönlendirme sistemi nedir ya da nasıl oluşturulmuştur bir de onu inceleyelim..
 
-İnternet yani network mimarisi ilk oluşmaya başlandığı yıllarda her üretici firma kendi cihazları için farklı bir network oluşturmuştur. Örneğin IBM, SNA (System Network Architecture), ya da Digital DECNet (Digital Equipment Corporation Network) gibi mimariler kullanmaktaydılar. Cihazların kendi aralarındaki iletişim hatasız kurulsa da farklı bir üretici firmanın cihazı ile haberleşme sağlanırken problemler ortaya çıktığı gözlemlenmiş. Bunun sebebi de pek tabii farklı mimarilere sahip olmaları.
+İnternet yani network mimarisi ilk oluşmaya başlandığı yıllarda her üretici firma kendi cihazları için farklı bir network oluşturmuştur. Örneğin IBM, SNA (System Network Architecture), ya da Digital DECNet (Digital Equipment Corporation Network) gibi mimariler kullanmaktaydılar. Cihazların kendi aralarındaki iletişim hatasız kurulsa da farklı bir üretici firmanın cihazı ile haberleşme sağlanırken iletişim problemleri ortaya çıktığı gözlemlenmiş. Bunun sebebi de pek tabii farklı mimarilere sahip olmaları.
 
 Bu problemi önlemek ve tüm cihazların tek bir mimari üzerinden sorunsuz iletişim kurmasını sağlamak adına 1984 yılında ISO (International Organization for Standardization) tarafından <b>OSI (Open Systems Interconnection) modeli</b> geliştirilmiştir.
 
@@ -32,7 +32,7 @@ Biz proje bazında bu 7 katmanın her bir katmanı ile tek tek ilgilenmeyeceğiz
 
 <b>Data Link</b> yani Layer 2 katmanının görevi; <b>MAC (Media Access Control)</b> adresleri kullanarak node'dan node'a yani doğrudan bağlı fiziksel bağlantılar arasında güvenli bir şekilde data iletimi sağlamaktır.
 
-Data Link katmanı, ağın aynı seviyesindeki düğümler arasında çerçevelerin (frame'lerin) yerel olarak iletilmesiyle ilgilenir. Yani özetle veriler/paketler <b>LAN</b> dediğimiz local-area-network sınırlarını aşamaz.
+Data Link katmanı, ağın aynı seviyesindeki düğümler arasında çerçevelerin (frame'lerin) yerel olarak iletilmesiyle ilgilenir. Yani özetle frame'ler <b>LAN</b> dediğimiz local-area-network sınırlarını aşamaz.
 
 LAN, kavramının üzerinden geçmeyi faydalı buluyorum. LAN dediğimiz local area network aslında isminden de anlaşılacağı üzere belirli bir alandaki <b>yerel ağ erişimini</b> tanımlar. Bu alanı fiziksel bir lokasyonda ev ya da ofis ortamı gibi düşünebiliriz. Örneğin bir ofisteki cihazların arasındaki iletişim LAN olarak ayarlanabilir.
 
@@ -41,3 +41,53 @@ Bir LAN ağında node (cihaz), switch, router, kablolar ve kablosuz bağlantıla
 Yani LAN için es cümle: `Farklı türdeki cihazların bir araya gelmesi ile oluşan yerel (lokal & fiziksel) ağ erişimidir.`
 
 Data Link ise: `LAN seviyesinde sadece MAC adresleri ile çalışan OSI modelinin ikinci katmanıdır.`
+
+Bir diğer layer olan <b>Network</b> katmanına bakalım. Network katmanı mantıksal adresleme ve yol bulma işlemlerini gerçekleştirerek, <b>farklı</b> ağlardaki bilgisayarlar arasındaki veri iletimini yönetir.
+
+Tekrar edecek olursak Data Link katmanı aynı ağ içerisindeki cihazlarda iletim sağlarken Network katmanı farklı ağlar arasında veri iletimi sağlar!
+
+Network katmanındaki mantıksal adresleme <b>IP adresi</b> üzerinden gerçekleşir. Network katmanının temel cihazı router'dır. (Layer 3 switch denilen özel cihazlar da bu işi yapabilir)
+
+LAN tanımını yapmıştık şimdi sıra WAN tanımında. <b>WAN (Wide Area Network)</b> isminden de anlaşılacağı üzere geniş alandaki ağı kapsar. Bu geniş ağdan kasıt bir bina veya ofisten ziyade şehir veya ülke gibi de düşünülebilir. Hatta en büyük WAN aslında internetin kendisidir! WAN aslında LAN'ların birleşimidir diyebiliriz.
+
+<p align="center">
+    <img src="../_images/tr/00_image.png" width="60%" style="; border-radius:40px;">
+</p>
+
+- LAN küçük bir alanı (ev, okul, ofis vb) kapsar. WAN büyük bir alanı (ilçe, il, ülke vb) kapsar.
+- LAN Ethernet/Wi-fi ile çalışır. Hızlıdır. WAN kiralık hat, fiber kablolar vb ile çalışır. Kullanıcı sayısı ve mesafeye bağlı olarak LAN'a kıyasla yavaş olabilir.
+
+Peki Network katmanı hangi seviyede çalışır ? Bu sorunun cevabı aslında hem LAN hem WAN!
+
+WAN için `LAN'ları bir araya getirerek geniş ağı oluşturur.`
+
+Network Layer için: `Farklı ağlar arasındaki verinin kaynak cihazdan hedef cihaza iletilmesini sağlayan OSI modelin üçüncü katmanıdır.` diyebiliriz.
+
+<br>
+
+<i><b>LAN & WAN ile Layer'lar arasındaki ilişkiyi netleştirecek olursak:</b>
+
+ LAN veya WAN bir altyapı bir mimaridir. Bunların üzerinde gönderilen bir verinin gerçekleşen veri akışı kuralları ve paketlenme standartları ilgili Layer'a göre gerçekleşir. Layer 2 ya da Layer 3. Burayı netleştirmek önemli. </i>
+
+<br>
+Yeni bir başlığa geçmeden önce kısaca üzerinden geçmek istediğim konu ise switch ve router.
+
+#### Switch: 
+- LAN içerisindeki cihazları birbirlerine bağlayan donanımdır.
+- OSI modelinin 2. katmanında (Data Link) çalışır.
+- Cihazların MAC adresine göre veri iletimi sağlar.
+
+#### Router:
+
+- Hem LAN hem de WAN içerisindeki cihazları birbirine bağlayan donanımdır.
+- OSI modelinin 3. katmanında (Network) çalışır.
+- Cihazların IP adresine göre veri iletimi sağlar.
+
+Şu şekilde de düşünebiliriz:
+
+<p align="center">
+    <img src="../_images/pre/11_image.png" width="65%" style="; border-radius:12px;">
+</p>
+
+
+LAN, WAN, OSI model, Layer 2, Layer 3, switch ve router kavramları kafada oturduysa yeni ve asıl başlıklara geçebiliriz; VLAN ve VXLAN. (Yukarıda bahsi geçen kavramlar aslında bu yeni konuların anlaşılmasını kolaylaştırmak adına anlatılmıştır.)
