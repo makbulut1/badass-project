@@ -5,7 +5,7 @@ Konular belirli kavramları temel düzeyde bilindiğini varsayarak hazırlanmı�
 
 ## Kavramlar
 
-Projenin bu kısmında, bir cihazdan başka bir cihaza veri gönderme işlemi switch ve routeur üzerinden farklı yöntemler ile nasıl gerçekleşiyor sorusuna cevap vereceğiz... Peki bir adım geriye gidersek; bir cihazdan başka bir cihaza "göndereceğimiz paket" kısmındaki paket nedir ya da nasıl iletilir? Öncelikle bu soruyu yanıtlayarak ilerleyelim.
+Projenin bu kısmında, bir cihazdan başka bir cihaza veri gönderme işlemi switch ve router üzerinden farklı yöntemler ile nasıl gerçekleşiyor sorusuna cevap vereceğiz... Peki bir adım geriye gidersek; bir cihazdan başka bir cihaza "göndereceğimiz paket" kısmındaki paket nedir ya da nasıl iletilir? Öncelikle bu soruyu yanıtlayarak ilerleyelim.
 
 Paket dediğimiz şey aslında 3 temel bileşenden oluşur:
 1. Header
@@ -90,4 +90,34 @@ Yeni bir başlığa geçmeden önce kısaca üzerinden geçmek istediğim konu i
 </p>
 
 
-LAN, WAN, OSI model, Layer 2, Layer 3, switch ve router kavramları kafada oturduysa yeni ve asıl başlıklara geçebiliriz; VLAN ve VXLAN. (Yukarıda bahsi geçen kavramlar aslında bu yeni konuların anlaşılmasını kolaylaştırmak adına anlatılmıştır.)
+LAN, WAN, OSI model, Layer 2, Layer 3, switch ve router kavramları kafada oturduysa yeni ve asıl başlıklara geçebiliriz; VLAN ve VXLAN. (Yukarıda bahsi geçen kavramlar aslında bu yeni konuların anlaşılmasını kolaylaştırmak adına anlatılmıştır)
+
+#### Vlan (virtual local area network)
+
+Layer 2 katmanında çalışan ve uç cihazların switch'lere bağlı olduğu bir topoloji düşünelim. Switch'ler broadcast domain'lere sahiptir. Yani switch'lere bağlı tüm portlar varsayılan olarak aynı yayın alanının (broadcast domain'in) bir parçasıdır. Switch'ler broadcast domain'ini durduramaz ya da filtreleyemezler. İşte tam da bu noktada VLAN devreye girer.
+
+Bir örnek üzerinden gidelim. 5 katlı bir ofiste LAN mimarisi ile kurulmuş ve birbirlerine switch portları üzerinden bağlanmış her katta 10 adet olacak şekilde totalde 50 adet cihaz olsun. Diyelim ki bir cihazdan gönderilen bir paketin 3. kattaki cihazlara broadcast ile ulaşmasını hedefliyoruz. Mevcut örneğimizde tüm cihazlar tek bir ağ yapısı içerisinde olduğu için bu istek gönderen cihazın kendisi hariç tüm cihazlara iletilir.
+
+Peki ben sadece 3. kattaki cihazlara (10 adet) iletmek istiyorken, broadcast isteğinin ağdaki diğer cihazlara (40 adet) da istek göndermesi gerçekten istenen bir durum mu? Sadece 3. kattaki cihazlara veri gönderilse ve geri kalan katlara hiç ulaşmasa yani ağda gereksiz trafik oluşturulmasa daha iyi olmaz mı? Cevap tabii ki evet. Peki bu durum mümkün mü?
+
+Mevcut LAN yapısında mümkün değil tam da bu yüzden ortaya VLAN çıkmıştır. VLAN isminden de anlaşılacağı üzere LAN üzerinde bir sanallaştırma işlemi yapar. Örneğimizden devam edecek olursak; fiziksel olarak benim 50 adet cihazımda tek bir switch'e bağlı değil mi? ama ben VLAN kullanarak her bir kattaki cihazı <i>sanki farklı bir ağa bağlıymışcasına</i> birbirlerinden ayıracağım. Her kattaki cihazı kat numarasına göre VLAN Tag ile ayıracak olursak: 1. kattaki cihazlar vlan_1, 2. kattaki cihazlar vlan_2.. diye devam etsin.
+
+Bu durumda ilk baştaki problemimize dönecek olursak; (VLAN ile ben her kattaki cihazları diğer kattaki cihazlardan sanallaştırma işlemi ile birbirlerinden izole ettikten sonra!) 3. kattaki cihazlara veri göndermek istediğimde aslında sadece vlan_3 etiketine sahip cihazlara istek atabiliyor olacağım. Bu durumda ne yapmış olduk? Ağdaki cihazları gruplandırdık ve birbirlerinden izole ettik. Bu da bize ağdaki trafiği yönetmemizi sağladı.. (Tabi ki de bahsi geçen örnekleme konunun anlaşılırlığını arttırabilmek adına basit bir seviyede tutuldu)
+
+<p align="center">
+    <img src="../_images/pre/06_image.png" width="50%" style="; border-radius:12px;">
+</p>
+
+Yukarıdaki resme baktığımızda switch kendisine bağlı olan 4 cihazı ikişerli olacak şekilde iki gruba ayırmış. İlki marketing diğeri de sales ekibi için ayrılmıştır.
+
+- Fiziksel olarak PC1 ve PC3 aynı ağ üzerinde midir?
+    - Evet.
+- PC1, PC3'ün varlığından haberdar mıdır?
+    - Hayır, çünkü bunlar VLAN ile birbirlerinden izole edilmiştir.
+- Bu ağı kim yönetiyor?
+    - Switch (Switch hangi cihazın hangi grupta olduğu bilgisine sahip).
+- VLAN'lar neye göre ayrılır?
+    - VLAN ID.
+
+<b>VLAN Tag</b>, Ethernet frame'in içine eklenen 4 byte'lık bir alandır ve VLAN Id içerir.<br>
+<b>VLAN Id</b>, 1 ile 4094 arasında bir değer alır.
