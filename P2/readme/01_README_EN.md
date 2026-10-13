@@ -1,7 +1,7 @@
 
 # Part 2: Discovering a VXLAN
 
-The aim for this part is discovering VXLAN network. We will do it in two mode: first; static mode second; dynamic mode. Before setting up this topology lets to go over some [terms](pre_reqs.md).
+The aim for this part is discovering VXLAN network. We will do it in two mode: first; static mode second; dynamic mode. Before setting up this topology lets to go over some [terms](00_README_EN.md). ([türkçe versiyonu](00_README_TR.md))
 
 ## Static Mode
 
@@ -44,7 +44,7 @@ Create your VTEP machines, connect them with IP addresses. Connect your host mac
 <img 
 src="../_images/static/03_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="static/eablak1-g.sh">Routeur-1</a></p>
+<p><a href="../static/eablak1-g.sh">Routeur-1</a></p>
 </td>
 
 
@@ -52,7 +52,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/04_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="static/eablak2-g.sh">Routeur-2</a></p>
+<p><a href="../static/eablak2-g.sh">Routeur-2</a></p>
 </td>
 
 </tr>
@@ -61,7 +61,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/05_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="static/host_eablak-1.sh">Host-1</a></p>
+<p><a href="../static/host_eablak-1.sh">Host-1</a></p>
 </td>
 
 
@@ -69,7 +69,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/06_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="static/host_eablak-2.sh">Host-2</a></p>
+<p><a href="../static/host_eablak-2.sh">Host-2</a></p>
 </td>
 
 </tr>
@@ -107,3 +107,7 @@ Testing with Wireshark:
 <p align="center">
     <img src="../_images/static/09_image.png" width="50%" style="; border-radius:12px;">
 </p>
+
+## Dynamic Mode
+
+
