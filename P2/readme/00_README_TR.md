@@ -65,7 +65,7 @@ Network Layer için: `Farklı ağlar arasındaki verinin kaynak cihazdan hedef c
 
 <br>
 
-<i><b>LAN & WAN ile Layer'lar arasındaki ilişkiyi netleştirecek olursak:</b>
+<i><b>LAN & WAN ile OSI model Layer'lar arasındaki ilişkiyi netleştirecek olursak:</b>
 
  LAN veya WAN bir altyapı bir mimaridir. Bunların üzerinde gönderilen bir verinin gerçekleşen veri akışı kuralları ve paketlenme standartları ilgili Layer'a göre gerçekleşir. Layer 2 ya da Layer 3. Burayı netleştirmek önemli. </i>
 
@@ -130,9 +130,9 @@ VXLAN, veri merkezlerinde ve büyük ağlarda sanal ağların daha esnek ve geni
 
 Şöyle bir örnek düşünelim. Öyle bir ağ kurmuş olalım ki 42 İstanbul ve 42 Kocaeli'nin bilgisayarlarını aynı ağda bulundursun (tabi ki bu ağ için doğru ip bağlantıları ve vxlan uç noktaları gerekli) . Şimdi bu örnekte aslında iki farklı şehirdeki bilgisayarların aralarındaki haberleşmeye VXLAN üzerinden bakalım.
 
-Ben İstanbul'da iken Kocaeli'ndeki bir bilgisyara Layer 2 üzerinden veri gönderebiliyorum. Neden? Çünkü VXLAN ile tüm bu bilgisayarları <b><i>sanki aynı ağdaymış gibi</b></i> konumlandırdım. Yani bu iki bilgisayar aynı ip adresi altında olduğu sürece ben ARP (Address Resolution Protocol) ile ilgili cihazın MAC adresine ulaşır ve göndermek istediğim veriyi Layer 2 katmanında gönderirim!
+Ben İstanbul'da iken Kocaeli'ndeki bir bilgisyara Layer 2 üzerinden veri gönderebiliyorum. Neden? Çünkü VXLAN ile tüm bu bilgisayarları <b><i>sanki aynı ağdaymış gibi</b></i> konumlandırdım. Yani bu iki bilgisayar aynı ip alt ağında (subnet) bulunduğu sürece ben ARP (Address Resolution Protocol) ile ilgili cihazın MAC adresine ulaşır ve göndermek istediğim veriyi Layer 2 katmanında gönderirim!
 
-Peki bu işlemler gerçekten sadece Layer 2'de mi gerçekleşir? Cevap, hayır. Yukarıdaki açıklamada da bahsedildiği gibi olay aslında "Layer 2 over Layer 3" mantığından gelir. Yani tüm bu <b>işlemler arka planda Layer 3</b> katmanında gerçekleşir ama cihazlar <b>Layer 2 katmanında çalıştığını zanneder</b>.
+Peki bu işlemler gerçekten sadece Layer 2'de mi gerçekleşir? Cevap, hayır. Yukarıdaki açıklamada da bahsedildiği gibi olay aslında "Layer 2 over Layer 3" mantığından gelir. Yani tüm bu <b>işlemler arka planda Layer 2 ve Layer 3</b> katmanında gerçekleşir ama cihazlar <b>Layer 2 katmanında çalıştığını zanneder</b>.
 
 <p align="center">
     <img src="../_images/pre/09_image.png" width="50%" style="; border-radius:12px;">
@@ -144,11 +144,23 @@ Peki arka planda yani underlay kısmında ne oluyor bakalım..
 
 Kaynak cihazdan çıkan paket ilk önce kaynak cihazın bağlı olduğu VTEP tarafından yakalanır. <b>VTEP (VXLAN Tunnel Endpoint)</b> cihazı kendisine gelen frame'leri kapsülleme (encapsulation) ve  kapsülü açma (decapsulation) işlemlerinden sorumludur. (NOT: VTEP, switch, router ya da herhangi bir yazılım olabilir. Projede FRR ile oluşturduğumuz route cihazını kullanacağız.)
 
-Örneğimizden gidecek olursak İstanbul'dan gönderilen paket gönderilen cihazın bağlı olduğu VTEP cihazına gider. Burada gelen frame'a UDP (User Datagram Protocol) eklenir. Bu kapsüllenmiş paket normal internet yoluyla (ip) ağ içerisinde hedef VTEP cihazına (Kocaeli bilgisayarının bağlı olduğu) ulaşır. Burada decapsulation işlemi ile kapsülleme işlemi kaldırılır ve içerisindeki ethernet frame'i ilgili bilgisyara iletilir.
+Örneğimizden gidecek olursak İstanbul'dan gönderilen paket gönderilen cihazın bağlı olduğu VTEP cihazına gider. Burada gelen frame'a UDP (User Datagram Protocol) eklenir. Bu kapsüllenmiş paket underlay ip ağı içerisinde hedef VTEP cihazına (Kocaeli bilgisayarının bağlı olduğu) ulaşır. Burada decapsulation işlemi ile kapsülleme işlemi kaldırılır ve içerisindeki ethernet frame'i ilgili bilgisyara iletilir.
 
 
 <p align="center">
     <img src="../_images/pre/12_image.png" width="65%" style="; border-radius:12px;">
 </p>
 
-Resim üzerinden açıklayalım. Overlay katmanında iki farklı Local LAN bulunuyor. 
+Resim üzerinden açıklayalım. Overlay katmanında iki farklı Local LAN bulunuyor. Soldaki bilgisayardan sağdaki bilgisayara veri gönderilmek isteniyor olsun. Veri, bilgisayardan çıkar ve bilgisyarın ağına bağlı olan VTEP cihazına gelir. Burada tünellemenin başlangıcı yapılır ve gönderilecek olan veri VXLAN ile kapsüllenir. Yani UDP ve dış IP eklenir. Sağdaki VTEP ise VXLAN kapsülünü açar (decapsulation) yani UDP ve IP katmanlarını atar ve orjinal veriyi yerel ağındaki bilgisayara iletir.
+
+Underlay katmanında iki VTEP cihazı arasındaki gerçek IP ağ yapısı görünüyor. Paket underlay ağında, router'ların dış IP başlığındaki hedef adrese bakarak paketi bir sonraki noktaya yönlendirmesiyle hedef cihaza ulaşır.
+
+Tekrar edecek olursak; <i>VXLAN, overlay katmanında sanal bir Layer 2 ağı oluşturur; bu ağın trafiği altta bulunan gerçek Layer 3 IP ağı üzerinden taşınır.</i>
+
+<hr>
+
+VXLAN tanımını da yaptıktan sonra geriye dönüp baktığımızda, VXLAN'ın VLAN'daki sınırlı ID sınırını aşmak için geliştirildiğinden bahsetmiştik. Ama burada şunu görüyoruz ki VLAN ile VXLAN aslında birbirlerinden çok farklı çalışan iki protokol olmuştur.
+
+Çünkü VLAN için fiziksel olarak aynı ağda bulunan cihazları izole edip sanki farklı ağdalarmış hissi yaratırken, VXLAN ile farklı ağlardaki cihazlara sanki aynı ağdalarmış hissi oluşturduk. Bu aslında VXLAN'ın VLAN'daki ID sınırını aşarken aynı zamanda farklı bir yöntemde çalıştığının bir göstergesi. Bu ayrımı yapmak bizim için önemli.
+
+Yukarıda bahsi geçen tüm konular part2'nin anlaşılırlığını arttırmak adına basit bir dille yazılmıştır. Daha derin bir anlayış kazanmak adına araştırma yapmanı tavsiye ederim.
