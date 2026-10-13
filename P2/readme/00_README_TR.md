@@ -119,5 +119,36 @@ Yukarıdaki resme baktığımızda switch kendisine bağlı olan 4 cihazı ikiş
 - VLAN'lar neye göre ayrılır?
     - VLAN ID.
 
-<b>VLAN Tag</b>, Ethernet frame'in içine eklenen 4 byte'lık bir alandır ve VLAN Id içerir.<br>
-<b>VLAN Id</b>, 1 ile 4094 arasında bir değer alır.
+<b><i>VLAN Tag</i></b>, Ethernet frame'in içine eklenen 4 byte'lık bir alandır ve VLAN ID içerir.<br>
+<b><i>VLAN ID</i></b>, 1 ile 4094 arasında bir değer alır. (2^12 - 2 = 4094)
+
+VLAN konsepti tamamsa bir diğer ve asıl konumuz olan VXLAN'a geçelim. VXLAN, VLAN'daki 4094 ID sınırını aşmak için geliştirilmiştir. VXLAN, <b>VNI</b> (VXLAN Network Identifier) ile 2^24 yani 16 milyon sanal ağı destekler. Lakin VXLAN ve VLAN arasındaki tek ve en önemli fark bu değildir. Şimdi VXLAN'ı yakından inceleyelim.
+
+#### VXLAN (Virtual eXtensible Local Area Network)
+
+VXLAN, veri merkezlerinde ve büyük ağlarda sanal ağların daha esnek ve geniş ölçekli kurulabilmesini sağlayan <b>Layer 2 over Layer 3</b> tünelleme protokolüdür. Yani VXLAN, Layer 2 trafiği Layer 3 ağlar üzerinden taşımamıza olanak tanır! Adım adım ne demek istediğimize ulaşalım..
+
+Şöyle bir örnek düşünelim. Öyle bir ağ kurmuş olalım ki 42 İstanbul ve 42 Kocaeli'nin bilgisayarlarını aynı ağda bulundursun (tabi ki bu ağ için doğru ip bağlantıları ve vxlan uç noktaları gerekli) . Şimdi bu örnekte aslında iki farklı şehirdeki bilgisayarların aralarındaki haberleşmeye VXLAN üzerinden bakalım.
+
+Ben İstanbul'da iken Kocaeli'ndeki bir bilgisyara Layer 2 üzerinden veri gönderebiliyorum. Neden? Çünkü VXLAN ile tüm bu bilgisayarları <b><i>sanki aynı ağdaymış gibi</b></i> konumlandırdım. Yani bu iki bilgisayar aynı ip adresi altında olduğu sürece ben ARP (Address Resolution Protocol) ile ilgili cihazın MAC adresine ulaşır ve göndermek istediğim veriyi Layer 2 katmanında gönderirim!
+
+Peki bu işlemler gerçekten sadece Layer 2'de mi gerçekleşir? Cevap, hayır. Yukarıdaki açıklamada da bahsedildiği gibi olay aslında "Layer 2 over Layer 3" mantığından gelir. Yani tüm bu <b>işlemler arka planda Layer 3</b> katmanında gerçekleşir ama cihazlar <b>Layer 2 katmanında çalıştığını zanneder</b>.
+
+<p align="center">
+    <img src="../_images/pre/09_image.png" width="50%" style="; border-radius:12px;">
+</p>
+
+Resimdeki örnekte de görüldüğü üzere VM'lere "aynı ağdasınız" hissini verdiğimiz sanal ağ yapısına <b>Overlay</b>, paketi bir fiziksel noktadan diğerine gerçek anlamda taşıma işlemine de <b>Underlay</b> diyoruz!
+
+Peki arka planda yani underlay kısmında ne oluyor bakalım..
+
+Kaynak cihazdan çıkan paket ilk önce kaynak cihazın bağlı olduğu VTEP tarafından yakalanır. <b>VTEP (VXLAN Tunnel Endpoint)</b> cihazı kendisine gelen frame'leri kapsülleme (encapsulation) ve  kapsülü açma (decapsulation) işlemlerinden sorumludur. (NOT: VTEP, switch, router ya da herhangi bir yazılım olabilir. Projede FRR ile oluşturduğumuz route cihazını kullanacağız.)
+
+Örneğimizden gidecek olursak İstanbul'dan gönderilen paket gönderilen cihazın bağlı olduğu VTEP cihazına gider. Burada gelen frame'a UDP (User Datagram Protocol) eklenir. Bu kapsüllenmiş paket normal internet yoluyla (ip) ağ içerisinde hedef VTEP cihazına (Kocaeli bilgisayarının bağlı olduğu) ulaşır. Burada decapsulation işlemi ile kapsülleme işlemi kaldırılır ve içerisindeki ethernet frame'i ilgili bilgisyara iletilir.
+
+
+<p align="center">
+    <img src="../_images/pre/12_image.png" width="65%" style="; border-radius:12px;">
+</p>
+
+Resim üzerinden açıklayalım. Overlay katmanında iki farklı Local LAN bulunuyor. 
