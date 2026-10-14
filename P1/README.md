@@ -111,6 +111,8 @@ It's time to import them to GNS3. To do it follow this steps:
 - Give a name for your container but it must to contain your login name.
 - Adapters can be 1. No need start command. Console type: telnet. No environment variables.
 
+(NOTE: Give a 2 or 3 for adapters option we will use them in next parts on project! After creation with 1 adapter its recreated with 2 but this readme file not updated for this.)
+
 <table align="center">
 <tr>
 
