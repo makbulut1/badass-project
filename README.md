@@ -19,7 +19,7 @@ Project divided into three parts:
 
 - [Part 1:](P1/README.md) GNS3 configuration with Docker.
 - [Part 2](P2/_readme/01_README_EN.md): Discovering a VXLAN.
-- Part 3: Discovering BGP with EVPN.
+- [Part 3](P3/_readme/README.md): Discovering BGP with EVPN.
 
 <br>
 <hr>
