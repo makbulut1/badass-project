@@ -33,7 +33,7 @@ width="100%" style="; border-radius:12px;">
 </table>
 
 
-Area (alan) yapısını destekler ve her area'ya 50 router dahil edilebilir. (Projede part3'te single area şeklinde oluşturacağız.) Tüm topoloji çıkarıldığında en kısa yol doğru bir şekilde hesaplanır ama bu aynı zamanda bu protokolün kaynak tüketimi (CPU-RAM) en yüksek routing protokolü olmasına sebep olur.
+Area (alan) yapısını destekler (Projede part3'te single area şeklinde oluşturacağız). Tüm topoloji çıkarıldığında en kısa yol doğru bir şekilde hesaplanır ama bu aynı zamanda bu protokolün kaynak tüketimi (CPU-RAM) yüksek bir routing protokolü olmasına sebep olur.
 
 OSPF çalışma mantığına bakacak olursak:
 
@@ -49,7 +49,7 @@ OSPF çalışma mantığına bakacak olursak:
 
 - SPF algoirtması sayesinde database üzerinde toplanan bilgiler ile en kısa yol tespit edilir.
 
-- 30 dk'de bir tam güncelleme (Periodic Update) yapılır.
+- Varsayılanda 30 dk'de bir tam güncelleme (Periodic Update) yapılır.
 
 <hr>
 
@@ -66,3 +66,46 @@ Detaylarda boğulmadan OSPF'yi neden çalıştırdığımızı anlamak bizim iç
 
 Bu bilgiler ile part 3'te OSPF yapısını kurabiliriz. Şimdi sıra BGP temellerinde..
 
+<b>BGP (Border Gateway Protocol)</b>, otonom sistemlerini (AS) herhangi bir topolojide birbirlerine bağlamak için kullanılır. Yani alanlar (domainler) arasındaki herkesin kullandığı protokoldür. İki türü vardır:
+
+- <b>eBGP</b> (external): Komşu otonom sistemlerden ulaşılabilirlik bilgisi elde ediyor.
+- <b>iBGP</b> (internal): Bu ulaşılabilir bilgisini bütün otonom sistem içindekilere gönderriyor.
+
+<p align="center">
+    <img src="../_images/03_image.png" width="55%" style="; border-radius:40px;">
+</p>
+
+Resimdeki AS3 içerisindeki 3a ile AS1 içerisindeki 1c arasında <i>externalBGP</i> oturumu varken, 1c aldığı bu bilgiyi kendi içerisindeki AS1 alanına <i>internalBGP</i> ile dağıtır.
+
+<table align="center">
+<tr>
+
+<td width="55%" align="center" style="text-align:center;">
+<img 
+src="../_images/04_image.png" 
+width="100%" style="; border-radius:12px;">
+</td>
+
+<td width="50%" align="center" style="text-align:center;">
+<p>BGP session oluşturan 3a ile 1c BGP router'larına "peer" denir.</p>
+</td>
+
+</tr>
+
+</table>
+
+BGP'de en kısa yol bulunmuyor, en iyi yol bulunuyor! Peki, en kısa ile en iyi arasındaki fark ne? Şöyle düşünebiliriz; BGP'ler belirli kurallar (policy) tabanlı ilerler. Diyelim ki iki otonom sistem arasında konulmuş bir kural olsun: "x" türünde paketleri benim üzerimden gönderemezsin. Bu durumda BGP bu kurallara bağlı olarak alternatif en iyi yolları bulur.
+
+BGP'nin bir diğer önemli özelliği ise herhangi bir subnet'in internete ben buradayım demesine izin verir. Bu bilginin yayılmasını sağlar.
+
+Burada şunu netleştirmekte fayda var:
+
+- `OSPF ile BGP birbirlerinin alternatifi değil, genellikle birlikte çalışan tamamlayıcı protokollerdir.`
+
+- `OSPF bir ağ içindeki en iyi yolu Dijkstra algoritması ile bulurken, BGP ağlar arasındaki en iyi yolu  Best path algoritması ile bulur.` 
+
+- `Temel olarak OSPF, alan içi (intra-domain) yönlendirme; BGP ise alanlar arası (inter-domain) yönlendirmedir.`
+
+- `OSPF, VTEP'ler arasında IP erişilebilirliğini sağlar. BGP EVPN ise bu altyapının üzerinde MAC adresleri ve uç cihazların erişilebilirliği hakkındaki bilgileri dağıtacaktır.`
+
+Buraya kadar her şey tamamsa öğrenmemiz gereken yeni başlık Route Reflector (RR). RR, BGP ile nasıl çalışır buna bakalım.. 
