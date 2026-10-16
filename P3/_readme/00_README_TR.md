@@ -169,3 +169,19 @@ Genel çerçevede; OSPF, router'ların looback adreslerinin birbirine ulaşabili
 
 Genel olarak baktığımızda bu görsel bize artık daha anlamlı gelmeye başladı. Tabi topolojiyi doğru şekilde kurabilmek için öğrenmemiz gereken diğer kavramlar da var. Onlardan devam edelim..
 
+Part 3'deki projenin amacı sadece IP ağlarını duyurmak değil. Aynı zamanda VXLAN ağı içinde hangi MAC adresinin hangi VTEP cihazı arkasında bulunduğu bilgisini de diğer cihazlara dağıtmak. Burada MP-BGP devreye girer.
+
+Normal BGP sadece IPv4 unicast bilgisi taşıyabiliyorken, <b>MP-BGP (Multiprotocol BGP)</b> IPv4 unicast, IPv4 multicast, IPv6 unicast, IPv6 multicast ve L2VPN EVPN gibi farklı adres türlerini de taşıyabilir. Yani MP-BGP, BGP'nin genişletilmiş halidir. Bunu şu yeni özellikler sayesinde yapar:
+
+- Address Family Identifier (AFI)
+- Subsequent Address Family Identifier (SAFI)
+- Multiprotocol Reachable Network Layer Reachability Information (MP_REACH_NLRI)
+- Multiprotocol Unreachable Network Layer Reachability Information (MP_UNREACH_NLRI)
+- BGP Capabilities Advertisement
+
+AFI ve SAFI'ye bakacak olursak: AFI, bilginin hangi adres ailesiyle (IPv4, IPv6, L2VPN) ilişkili olduğunu belirtir; SAFI ise o adres ailesi içindeki bilginin hangi türde (unicast, multicast, EVPN ..) olduğunu belirtir. EVPN rotaları, AFI = L2VPN ve SAFI = EVPN değerleriyle MP-BGP içinde tanımlanır.  
+
+MP_REACH_NLRI ve MP_UNREACH_NLRI ise bu rotaların duyurulmasını ve geri çekilmesini sağlar. BGP Capabilities Advertisement sayesinde komşu router'lar hangi adres ailelerini desteklediklerini birbirine bildirir. (Bu proje kapsamında bu özelliklerin detaylarına inmeye gerek yok.)
+
+Yukarıda da bahsi geçen EVPN nedir? Projenin başlığında "Discovering BGP with EVPN" derken neyi kastediyor? Şimdi sıra EVPN'yi anlamakta..
+
