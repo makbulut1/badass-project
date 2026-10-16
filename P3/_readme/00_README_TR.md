@@ -157,6 +157,15 @@ Buraya kadar öğrendiğimiz kavramları, subject'in bizden istediği topoloji i
 
 En tepedeki _wil-1 cihazının Route Reflector olduğunu ve neden bunu kullandığımızı anlamış olduk. _wil-2, _wil-3, _wil-4 ise part2'den de öğrenmiş olduğumuz gibi topolojinin leaf/VTEP cihazlarıdır. Aynı zamanda bunlar artık RR'nin client'ları olurlar!
 
-Kırmızı halka içerisine alınan alanda "OSPF: Lo + BGP" yazıyor. OSPF, router'ların looback adreslerinin birbirine ulaşabilir olmasını sağlar. iBGP (ve sonra EVPN) oturumları bu loopback'ler üzerinden kurulur. (Bu konunun detaylarına ineceğiz.)
+OSPF ve BGP protokollerini de öğrendik ama burada "OSPF Lo + BGP" yazıyor. Buradaki Lo nedir? <b>Lo (loopback interface)</b>, bir router üzerinde oluşturulan sanal (mantıksal) bir arayüzdür. Peki bununa neden ihtiyaç var?
+
+Fiziksel bir interface'in IP adresi kimlik olarak kullanılırsa, o link koptuğunda (örneğin kablo çekildiğinde veya port kapandığında) router o adres üzerinden ulaşılmaz hale gelir. Loopback adresi ise linklerden bağımsızdır. Router'a hangi yoldan olursa olsun ulaşılabildiği sürece erişilebilir kalır.
+
+Örneğin, bir router'a bağlı 3 adet arayüz olsun: e0, e1 ve lo. Burada e0 ya da e1 bağlantılarından biri kesilse bile, diğer link üzerinden yönlendirme mümkünse router'ın lo adresine ulaşılmaya devam edilir.
+
+Subject'e göre bakacak olursak; resimde 4 router var: RR olan _wil-1, e0, e1 ve e2 portlarıyla üç leaf'e (_wil-2, _wil-3, _wil-4) bağlanıyor. Biz her bir router'a bir loopback IP adresi atayacağız. Bu topolojide her leaf'in RR'ye tek linki var, ancak ileride ikinci bir link eklenirse loopback sayesinde BGP oturumu hiçbir değişiklik gerektirmeden ayakta kalır.
+
+Genel çerçevede; OSPF, router'ların looback adreslerinin birbirine ulaşabilir olmasını sağlar. iBGP (ve sonra EVPN) oturumları bu loopback'ler üzerinden kurulur.
 
 Genel olarak baktığımızda bu görsel bize artık daha anlamlı gelmeye başladı. Tabi topolojiyi doğru şekilde kurabilmek için öğrenmemiz gereken diğer kavramlar da var. Onlardan devam edelim..
+
