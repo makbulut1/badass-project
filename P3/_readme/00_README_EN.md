@@ -1,4 +1,4 @@
-This file is prepared as the English version of the [readme file](00_README_EN.md), which was written in Turkish. It gives basic information to avoid confusion caused by the many concepts and details in the project, and to make the topics easier to understand.
+This file is prepared as the English version of the readme file, which was written in [Turkish](00_README_TR.md). It gives basic information to avoid confusion caused by the many concepts and details in the project, and to make the topics easier to understand.
 
 The topics are written with the idea that you already know some concepts at a basic level. So in some parts, I did not go into detail and only talked about them briefly. You can research the missing parts by yourself. For deeper information, you can read the documents.
 
