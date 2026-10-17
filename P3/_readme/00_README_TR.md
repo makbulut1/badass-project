@@ -179,11 +179,9 @@ Normal BGP sadece IPv4 unicast bilgisi taşıyabiliyorken, <b>MP-BGP (Multiproto
 - Multiprotocol Unreachable Network Layer Reachability Information (MP_UNREACH_NLRI)
 - BGP Capabilities Advertisement
 
-AFI ve SAFI'ye bakacak olursak: AFI, bilginin hangi adres ailesiyle (IPv4, IPv6, L2VPN) ilişkili olduğunu belirtir; SAFI ise o adres ailesi içindeki bilginin hangi türde (unicast, multicast, EVPN ..) olduğunu belirtir. EVPN rotaları, AFI = L2VPN ve SAFI = EVPN değerleriyle MP-BGP içinde tanımlanır.  
+AFI ve SAFI'ye bakacak olursak: AFI, bilginin hangi adres ailesiyle (IPv4, IPv6, L2VPN) ilişkili olduğunu belirtir; SAFI ise o adres ailesi içindeki bilginin hangi türde (unicast, multicast, EVPN ..) olduğunu belirtir. EVPN rotaları, AFI = L2VPN ve SAFI = EVPN değerleriyle MP-BGP içinde tanımlanır. (Bu proje kapsamında diğer özelliklerin detaylarına inmeye gerek yok.)
 
-MP_REACH_NLRI ve MP_UNREACH_NLRI ise bu rotaların duyurulmasını ve geri çekilmesini sağlar. BGP Capabilities Advertisement sayesinde komşu router'lar hangi adres ailelerini desteklediklerini birbirine bildirir. (Bu proje kapsamında bu özelliklerin detaylarına inmeye gerek yok.)
-
-Sanki biraz kavramlarda boğulmuşsun hissi oluşabilir ama aslında değil. EVPN'yi de anladıktan sonra tüm bunları tek bir örnekte birleştireceğiz.
+Buraya kadar sanki biraz kavramlarda boğulmuşsun hissi oluşabilir ama aslında değil. EVPN'yi de anladıktan sonra tüm bunları tek bir örnekte birleştireceğiz.
 
 Yukarıda da bahsi geçen EVPN nedir? Projenin başlığında "Discovering BGP with EVPN" derken neyi kastediyor? Şimdi sıra EVPN'yi anlamakta..
 
@@ -216,4 +214,14 @@ Bir akış ile anlatacak olursak:
 3. RR bu rotayı diğer client'lara (_wil-3, _wil-4) yansıtır.
 4. Artık _wil-3 ve _wil-4, o MAC'e gitmek için VXLAN tünelini 2.2.2.2'ye kuracaklarını bilir.
 
-Şimdi tüm kavramların oturumuş olması gerekiyor. (NOT: Bu [videoyu](https://www.youtube.com/watch?v=3zjf1dPB_Es) izlemeni tavsiye ederim.)
+İhtiyacımız olan tüm kavramları öğrenmiş olduk. Şimdi tüm kavramların oturumuş olması gerekiyor.
+
+(NOT: Bu [videoyu](https://www.youtube.com/watch?v=3zjf1dPB_Es) izlemeni tavsiye ederim.)
+
+Son olarak subject'te BGP EVPN'nin farklı rota türlerinden bahsetmiş; type 2 ve type 3.
+
+- <b>Type 2 (MAC/IP Advertisement)</b>, bir ethernet ağı içindeki hangi MAC adresinin hangi VTEP cihazı arkasında bulunduğunu duyurmak için kullanılır. Yani "Bu MAC adresi (ve varsa IP adresi) benim arkamda, şu VNI'da, VTEP adresim şu." gibi düşünebilirsin.
+
+- <b>Type 3 (Inclusive Multicast Ethernet Tag Route)</b>, ise bir VTEP'in belirli bir VXLAN ağına katıldığını diğer VTEP'lere duyurmak için kullanılır. Yani "Ben bu VNI'ya üyeyim, VTEP adresim şu" gibi düşünebilirsin.
+
+Bizde bu iki rota türünü kullanarak BGP EVPN yapılandırması yapacağız.
