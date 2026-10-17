@@ -115,7 +115,7 @@ Burada şunu netleştirmekte fayda var:
 
 Yani aslında ikisi rakip değil, tamamlayıcıdır. Buraya kadar her şey tamamsa öğrenmemiz gereken yeni başlık Route Reflector (RR). RR, BGP ile nasıl çalışır buna bakalım.. 
 
-iBGP' nin ne olduğunu yukarıda öğrenmiştik. Hatırlatma olarak kısaca AS içindeki dağıtımı iBGP yapar diyebiliriz. iBGP'de bir kural konulmuş: `bir iBGP komşusundan öğrenilen route, başka bir iBGP komşusuna aktarılmaz`. Bu kuralın nedeninden çok sonucu bizi etkiliyor. Çünkü.. 
+iBGP' nin ne olduğunu yukarıda öğrenmiştik. Hatırlatma olarak kısaca AS içindeki dağıtımı iBGP yapar diyebiliriz. iBGP'de bir kural konulmuş: `bir iBGP komşusundan öğrenilen route, başka bir iBGP komşusuna aktarılmaz`. Çünkü.. 
 
 iBGP komşusundan öğrenilen route bilgisinin, AS içerisindeki tüm BGP yönlendiricilerine aktarılıyor olması gerekir. Bu yüzden iBGP'de bütün router'ların rotaları birbirinden öğrenebilmesi için klasik yaklaşım, her router'ın diğer tüm router'larla doğrudan iBGP oturumu kurmasıdır. Buna <i>full mesh</i> denir!
 
@@ -174,7 +174,7 @@ Part 3'deki projenin amacı sadece IP ağlarını duyurmak değil. Aynı zamanda
 Normal BGP sadece IPv4 unicast bilgisi taşıyabiliyorken, <b>MP-BGP (Multiprotocol BGP)</b> IPv4 unicast, IPv4 multicast, IPv6 unicast, IPv6 multicast ve L2VPN EVPN gibi farklı adres türlerini de taşıyabilir. Yani MP-BGP, BGP'nin genişletilmiş halidir. Bunu şu yeni özellikler sayesinde yapar:
 
 - Address Family Identifier (AFI)
-- Subsequent Address Family Identifier (SAFI)
+- Subsequent Address Family Identifier (SAFI)   
 - Multiprotocol Reachable Network Layer Reachability Information (MP_REACH_NLRI)
 - Multiprotocol Unreachable Network Layer Reachability Information (MP_UNREACH_NLRI)
 - BGP Capabilities Advertisement
@@ -183,5 +183,37 @@ AFI ve SAFI'ye bakacak olursak: AFI, bilginin hangi adres ailesiyle (IPv4, IPv6,
 
 MP_REACH_NLRI ve MP_UNREACH_NLRI ise bu rotaların duyurulmasını ve geri çekilmesini sağlar. BGP Capabilities Advertisement sayesinde komşu router'lar hangi adres ailelerini desteklediklerini birbirine bildirir. (Bu proje kapsamında bu özelliklerin detaylarına inmeye gerek yok.)
 
+Sanki biraz kavramlarda boğulmuşsun hissi oluşabilir ama aslında değil. EVPN'yi de anladıktan sonra tüm bunları tek bir örnekte birleştireceğiz.
+
 Yukarıda da bahsi geçen EVPN nedir? Projenin başlığında "Discovering BGP with EVPN" derken neyi kastediyor? Şimdi sıra EVPN'yi anlamakta..
 
+Şimdi tee en başa dönelim, hatta part2'ye. VXLAN'ın ne olduğunu öğrendik değil mi? VTEP cihazları ile nasıl çalıştığını vs. Burada şu soruyu soralım: Hedef MAC adresini nasıl bileceğiz?
+
+Hatırlatmak gerekirse biz Part2'deki egzersizde VTEP'ler arasında tünel oluşturduktan sonra verileri iki şekilde yolladık:
+
+- İlkinde karşı VTEP'in adresini elle yazdık (statik). Örn: `ip link add vxlan10 type vxlan id 10 dstport 4789 local 10.1.1.1 remote 10.1.1.2 dev eth0`
+- İkincisinde ise bir multicast grubu kullandık. Örn: `ip link add vxlan10 type vxlan id 10 dstport 4789 group 239.1.1.1 dev eth0`
+
+Her iki yöntemde de MAC adresleri flood and learn ile öğrenilir. Bunu yapmamızın sebebi şuydu VXLAN'da, VTEP'ler hangi MAC adresinin hangi VTEP'in arkasında olduğunu bilmiyor. Bu yüzden flood and learn yaparız. Kurulan ağın büyüklüğüne göre tüm cihazların adreslerini tek tek elle yazmak ya da multicast ile ağ trafiğini arttırmanın çokta verimli olmadığını kolayca görebiliyoruz. Bunun çözümü EVPN ile geliştirilmiştir.
+
+<b><i>EVPN (Ethernet VPN)'de ise VTEP'ler, kendi arkalarındaki MAC adreslerini BGP ile duyurur.</i></b> Bir başka deyişle EVPN, BGP (MP-BGP) ile birlikte kullanılır. BGP EVPN, VTEP'lerin öğrendiği MAC adresleri ve uç cihazların hangi VTEP arkasında bulunduğu gibi bilgileri EVPN rotaları aracılığıyla diğer VTEP'lere duyrulmasını sağlar!
+
+VXLAN, <b>data plane</b> olarak geçer. Yani veriyi taşır: kullanıcının frame'ini kapsüller, karşı VTEP'e gönderir ve karşıda açar. Ama aynı zamanda şu soruyu sorar: "Ben hedefe nasıl giderim?". Hedefe nasıl gidileceğini belirleyen, yani yönlendirme bilgisini üreten ve tabloları dolduran kısım ise <b>control plane</b>'dir. OSPF, IS-IS, MPLS, EVPN.. Bu protokoller "Hedefe nasıl gidilmeli?" sorusunun cevabını oluştururlar. EVPN, VXLAN'a "hangi MAC hangi VTEP'in arkasında?" bilgisini sağlayan signaling (sinyalleşme, bilgi duyurma) protokolüdür. Bu yüzden EVPN ve VXLAN çok yakın çalışırlar ama ikisi aynı şey değildir!
+
+Şimdi tüm kavramları kuracağımız topoloji ile birleştirelim:
+
+| Katman / Protokol | Açıklama |
+|---|---|
+| SPF | Loopback adreslerinin birbirine ulaşmasını sağlar (underlay) |
+| iBGP + RR | _wil-1 üzerinden leaf'ler arası BGP oturumlarını ölçeklenebilir kurar |
+| MP-BGP (L2VPN EVPN) | Bu oturumların üzerinden EVPN rotalarını taşır |
+| VXLAN | Host trafiğini leaf'ler arasında tünelleyerek taşır (overlay) |
+
+Bir akış ile anlatacak olursak:
+
+1. host_wil-1, _wil-2'ye bağlıdır. _wil-2 bu host'un MAC adresini öğrenir.
+2. _wil-2, bunu EVPN rotası olarak RR'ye (_wil-1) gönderir: "Bu MAC benim arkamda, VTEP adresim 2.2.2.2".
+3. RR bu rotayı diğer client'lara (_wil-3, _wil-4) yansıtır.
+4. Artık _wil-3 ve _wil-4, o MAC'e gitmek için VXLAN tünelini 2.2.2.2'ye kuracaklarını bilir.
+
+Şimdi tüm kavramların oturumuş olması gerekiyor. (NOT: Bu [videoyu](https://www.youtube.com/watch?v=3zjf1dPB_Es) izlemeni tavsiye ederim.)
