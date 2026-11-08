@@ -1,0 +1,14 @@
+#!/bin/sh
+# **************************************************************************** #
+#  _eablak-2_host : host_eablak-2, behind _eablak-3                            #
+#                                                                              #
+#  Image : host_eablak (P1/_eablak-1_host)                                     #
+#  Run   : paste into the GNS3 console of host_eablak-2                        #
+# **************************************************************************** #
+
+# The leaf learns this host's MAC as soon as the host sends a frame and
+# announces it as an EVPN type 2 route, even without any IP configured
+# (subject p.13). The IP is only needed for the final ping test.
+# All hosts share 20.1.1.0/24: for them the whole VXLAN is one LAN.
+ip addr add 20.1.1.2/24 dev eth0
+ip link set eth0 up
