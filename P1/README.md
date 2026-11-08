@@ -6,7 +6,7 @@ Start with the create two docker images. One of them will represent our host mac
 
 ### Host
 
-We have free to choose our operating system (os) but as a subject recommendation we will continue to use Alpine. There is only one restriction for system which is it must contain at least busybox or an equvalent solution. As we can see from [Alpine](https://alpinelinux.org/) distribution website it's already containing busybox in it. So our Dockerfile will be like [this](host/Dockerfile).
+We have free to choose our operating system (os) but as a subject recommendation we will continue to use Alpine. There is only one restriction for system which is it must contain at least busybox or an equvalent solution. As we can see from [Alpine](https://alpinelinux.org/) distribution website it's already containing busybox in it. So our Dockerfile will be like [this](_eablak-1_host).
 
 <i>Note: [BusyBox](https://en.wikipedia.org/wiki/BusyBox) is an implementation of many Unix commands in a single executable file.</i>
 
@@ -41,7 +41,7 @@ Let's check all of them one by one.
 [IS-IS](https://networklessons.com/is-is/introduction-to-is-is) is an IGP, link-state routing protocol, similar to OSPF.
 
 
--> After add all of them [here](router/Dockerfile) is the final file.
+-> After add all of them [here](_eablak-2) is the final file.
 
 ### Import GNS3
 
@@ -52,13 +52,13 @@ We must use these two docker images in GNS3 as a working machine. To be able to 
 
 ```bash
 # build your host image
-docker build -t host_eablak p1/host/
+docker build -t host_eablak -f P1/_eablak-1_host P1/
 
 # and route image
-docker build -t routes_eablak p1/router/
+docker build -t routeur_eablak -f P1/_eablak-2 P1/
 
 # you can use
-docker build -t host_<your_login> <your_path>
+docker build -t host_<your_login> -f <dockerfile> <context_dir>
 ```
 
 
