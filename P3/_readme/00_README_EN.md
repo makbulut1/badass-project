@@ -210,9 +210,9 @@ Now let's put all the concepts together with the topology we will build:
 If we explain it with a flow:
 
 1. host_wil-1 is connected to _wil-2. _wil-2 learns the MAC address of this host.
-2. _wil-2 sends this to the RR (_wil-1) as an EVPN route: "This MAC is behind me, my VTEP address is 2.2.2.2".
+2. _wil-2 sends this to the RR (_wil-1) as an EVPN route: "This MAC is behind me, my VTEP address is 1.1.1.2".
 3. The RR reflects this route to the other clients (_wil-3, _wil-4).
-4. Now _wil-3 and _wil-4 know that they will create a VXLAN tunnel to 2.2.2.2 to go to that MAC.
+4. Now _wil-3 and _wil-4 know that they will create a VXLAN tunnel to 1.1.1.2 to go to that MAC.
 
 We have learned all the concepts we need. Now all the concepts should be settled in your mind.
 

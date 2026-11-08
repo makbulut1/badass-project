@@ -210,9 +210,9 @@ VXLAN, <b>data plane</b> olarak geçer. Yani veriyi taşır: kullanıcının fra
 Bir akış ile anlatacak olursak:
 
 1. host_wil-1, _wil-2'ye bağlıdır. _wil-2 bu host'un MAC adresini öğrenir.
-2. _wil-2, bunu EVPN rotası olarak RR'ye (_wil-1) gönderir: "Bu MAC benim arkamda, VTEP adresim 2.2.2.2".
+2. _wil-2, bunu EVPN rotası olarak RR'ye (_wil-1) gönderir: "Bu MAC benim arkamda, VTEP adresim 1.1.1.2".
 3. RR bu rotayı diğer client'lara (_wil-3, _wil-4) yansıtır.
-4. Artık _wil-3 ve _wil-4, o MAC'e gitmek için VXLAN tünelini 2.2.2.2'ye kuracaklarını bilir.
+4. Artık _wil-3 ve _wil-4, o MAC'e gitmek için VXLAN tünelini 1.1.1.2'ye kuracaklarını bilir.
 
 İhtiyacımız olan tüm kavramları öğrenmiş olduk. Şimdi tüm kavramların oturumuş olması gerekiyor.
 

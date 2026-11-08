@@ -1,0 +1,75 @@
+#!/bin/sh
+# **************************************************************************** #
+#  _eablak-4 : leaf / VTEP (loopback 1.1.1.4)                                  #
+#                                                                              #
+#  Image : routeur_eablak (P1/_eablak-2)                                       #
+#  Run   : paste into the GNS3 console of _eablak-4                            #
+#                                                                              #
+#  eth2  -> _eablak-1 (RR), underlay 10.1.1.8/30                               #
+#  eth0  -> host_eablak-3 (no IP needed on this side, it is bridged)           #
+# **************************************************************************** #
+
+# --- Underlay addressing ------------------------------------------------------
+ip addr add 10.1.1.10/30 dev eth2       # point-to-point link to the RR
+ip addr add 1.1.1.4/32 dev lo        # loopback = router-id = VTEP address
+ip link set eth2 up
+ip link set eth0 up
+
+# --- VXLAN + bridge (data plane) ----------------------------------------------
+#   id 10        VNI 10, same as P2
+#   dstport 4789 IANA VXLAN port
+#   local        VXLAN packets leave from the loopback, the address announced
+#                in BGP EVPN as this VTEP
+#   nolearning   no flood & learn in the data plane: remote MACs come from
+#                BGP EVPN type 2 routes (control plane) instead
+#   No "remote" and no "group": the remote VTEPs are learned from the EVPN
+#   type 3 routes (FRR fills the vxlan10 FDB with them).
+ip link add br0 type bridge
+ip link set br0 up
+ip link add vxlan10 type vxlan id 10 dstport 4789 local 1.1.1.4 nolearning
+ip link set vxlan10 up
+ip link set vxlan10 master br0
+ip link set eth0 master br0          # host port, same L2 domain as the tunnel
+
+vtysh << VTY
+configure terminal
+
+! --- OSPF (underlay) -----------------------------------------------------------
+! Announce the loopback and the link to the RR: every VTEP can reach every
+! other loopback (1.1.1.1-4).
+router ospf
+ ospf router-id 1.1.1.4
+exit
+interface lo
+ ip ospf area 0
+exit
+interface eth2
+ ip ospf area 0
+exit
+
+! --- BGP EVPN (control plane) --------------------------------------------------
+router bgp 1
+ bgp router-id 1.1.1.4
+ no bgp default ipv4-unicast
+ ! Only one neighbor: the Route Reflector (iBGP, same AS 1), reached through
+ ! its loopback, from our loopback. The RR accepts us dynamically.
+ neighbor 1.1.1.1 remote-as 1
+ neighbor 1.1.1.1 update-source lo
+ !
+ address-family l2vpn evpn
+  neighbor 1.1.1.1 activate
+  ! Announce every local VNI (vxlan10 -> VNI 10):
+  !   type 3 "I am a VTEP of VNI 10" right away,
+  !   type 2 "this MAC is behind me" for every MAC learned on br0.
+  advertise-all-vni
+ exit-address-family
+exit
+end
+write memory
+VTY
+
+# Checks:
+#   vtysh -c "show ip route"           -> O>* 1.1.1.x/32 and the other /30s
+#   vtysh -c "show bgp summary"        -> neighbor 1.1.1.1 Established
+#   vtysh -c "show bgp l2vpn evpn"     -> type 3 of all leaves, type 2 per active host
+#   bridge fdb show dev vxlan10        -> remote VTEPs / MACs learned from EVPN

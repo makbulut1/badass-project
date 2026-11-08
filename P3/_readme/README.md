@@ -42,7 +42,7 @@ Let's configure all devices.
 <img 
 src="../_images/lab/03_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../eablak-1.sh">Router Reflector</a></p>
+<p><a href="../_eablak-1">Router Reflector</a></p>
 </td>
 
 
@@ -50,7 +50,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/lab/04_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../eablak-2.sh">Leaf-1</a></p>
+<p><a href="../_eablak-2">Leaf-1</a></p>
 </td>
 
 </tr>
@@ -59,7 +59,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/lab/05_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../eablak-3.sh">Leaf-2</a></p>
+<p><a href="../_eablak-3">Leaf-2</a></p>
 </td>
 
 
@@ -67,7 +67,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/lab/06_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../eablak-4.sh">Leaf-3</a></p>
+<p><a href="../_eablak-4">Leaf-3</a></p>
 </td>
 
 </tr>
@@ -76,7 +76,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/lab/07_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../host_eablak-1.sh">Host-1</a></p>
+<p><a href="../_eablak-1_host">Host-1</a></p>
 </td>
 
 
@@ -84,7 +84,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/lab/08_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../host_eablak-2.sh">Host-2</a></p>
+<p><a href="../_eablak-2_host">Host-2</a></p>
 </td>
 
 </tr>
@@ -98,7 +98,7 @@ width="100%" style="; border-radius:12px;">
     <img 
 src="../_images/lab/09_image.png" 
 width="50%" style="; border-radius:12px;">
-    <p><a href="../host_eablak-3.sh">Host-3</a></p>
+    <p><a href="../_eablak-3_host">Host-3</a></p>
 </div>
 
 Let's verify created devices:
