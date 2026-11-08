@@ -6,7 +6,7 @@ Start with the create two docker images. One of them will represent our host mac
 
 ### Host
 
-We have free to choose our operating system (os) but as a subject recommendation we will continue to use Alpine. There is only one restriction for system which is it must contain at least busybox or an equvalent solution. As we can see from [Alpine](https://alpinelinux.org/) distribution website it's already containing busybox in it. So our Dockerfile will be like [this](_eablak-1_host).
+We have free to choose our operating system (os) but as a subject recommendation we will continue to use Alpine. There is only one restriction for system which is it must contain at least busybox or an equvalent solution. As we can see from [Alpine](https://alpinelinux.org/) distribution website it's already containing busybox in it. So our Dockerfile will be like [this](../../P1/_eablak-1_host).
 
 <i>Note: [BusyBox](https://en.wikipedia.org/wiki/BusyBox) is an implementation of many Unix commands in a single executable file.</i>
 
@@ -41,7 +41,7 @@ Let's check all of them one by one.
 [IS-IS](https://networklessons.com/is-is/introduction-to-is-is) is an IGP, link-state routing protocol, similar to OSPF.
 
 
--> After add all of them [here](_eablak-2) is the final file.
+-> After add all of them [here](../../P1/_eablak-2) is the final file.
 
 ### Import GNS3
 
@@ -197,7 +197,7 @@ Let's check also with this command with comments to explain the set up of each e
 cat /etc/frr/daemons
 ```
 
-Add output to the [config file](configurations/router-daemons.conf) as subject wants.
+Add output to the [config file](../../P1/configurations/router-daemons.conf) as subject wants.
 
 
 2. Check your frr (Free Range Routing) is working fine with this command:

@@ -17,9 +17,9 @@ The purpose of this project is to deepen your knowledge of networking. We will h
 
 Project divided into three parts:
 
-- [Part 1:](P1/README.md) GNS3 configuration with Docker.
-- [Part 2](P2/_readme/01_README_EN.md): Discovering a VXLAN.
-- [Part 3](P3/_readme/README.md): Discovering BGP with EVPN.
+- [Part 1:](docs/P1/README.md) GNS3 configuration with Docker.
+- [Part 2](docs/P2/_readme/01_README_EN.md): Discovering a VXLAN.
+- [Part 3](docs/P3/_readme/README.md): Discovering BGP with EVPN.
 
 <br>
 <hr>
