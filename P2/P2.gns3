@@ -4,7 +4,7 @@
     "auto_start": false,
     "drawing_grid_size": 25,
     "grid_size": 75,
-    "name": "p2",
+    "name": "P2",
     "project_id": "d34e702e-9a41-4482-8671-eaa11c96e29c",
     "revision": 9,
     "scene_height": 1000,
@@ -159,12 +159,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "host_eablak-1",
+                    "text": "host_makbulut-1",
                     "x": -22,
                     "y": -25
                 },
                 "locked": false,
-                "name": "host_eablak-1",
+                "name": "host_makbulut-1",
                 "node_id": "2c85a65e-d4db-4f6d-ac40-655829dbdf84",
                 "node_type": "docker",
                 "port_name_format": "Ethernet{0}",
@@ -202,12 +202,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "host_eablak-2",
+                    "text": "host_makbulut-2",
                     "x": -22,
                     "y": -25
                 },
                 "locked": false,
-                "name": "host_eablak-2",
+                "name": "host_makbulut-2",
                 "node_id": "1c7926d9-d4a1-4602-8a5b-2b0b60e9d9c3",
                 "node_type": "docker",
                 "port_name_format": "Ethernet{0}",
@@ -245,12 +245,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "routeur_eablak-1",
+                    "text": "routeur_makbulut-1",
                     "x": -33,
                     "y": -25
                 },
                 "locked": false,
-                "name": "routeur_eablak-1",
+                "name": "routeur_makbulut-1",
                 "node_id": "905af8f3-0305-4665-92fa-0481daf8279b",
                 "node_type": "docker",
                 "port_name_format": "Ethernet{0}",
@@ -288,12 +288,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "routeur_eablak-2",
+                    "text": "routeur_makbulut-2",
                     "x": -33,
                     "y": -25
                 },
                 "locked": false,
-                "name": "routeur_eablak-2",
+                "name": "routeur_makbulut-2",
                 "node_id": "51b135f0-b5f7-472e-97da-fc98289006d6",
                 "node_type": "docker",
                 "port_name_format": "Ethernet{0}",
@@ -331,12 +331,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "switch_eablak",
+                    "text": "Switch_makbulut",
                     "x": -19,
                     "y": -25
                 },
                 "locked": false,
-                "name": "switch_eablak",
+                "name": "Switch_makbulut",
                 "node_id": "3227e73a-a9ce-48f8-9236-5e928d17f8d5",
                 "node_type": "ethernet_switch",
                 "port_name_format": "Ethernet{0}",
