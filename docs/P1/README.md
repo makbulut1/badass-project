@@ -197,7 +197,7 @@ Let's check also with this command with comments to explain the set up of each e
 cat /etc/frr/daemons
 ```
 
-Add output to the [config file](../../P1/configurations/router-daemons.conf) as subject wants.
+Add output to the [config file](configurations/router-daemons.conf) as subject wants.
 
 
 2. Check your frr (Free Range Routing) is working fine with this command:

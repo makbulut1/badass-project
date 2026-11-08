@@ -165,4 +165,4 @@ width="100%" style="; border-radius:12px;">
 
 </table>
 
-And check rr with this [commands](../../../P3/res/verify_rr.sh) and here is the [result](../../../P3/res/rr.txt). Also check with one leaf from this [commands](../../../P3/res/verify_leaf.sh) and here is the [result](../../../P3/res/leaf.txt).
+And check rr with this [commands](../res/verify_rr.sh) and here is the [result](../res/rr.txt). Also check with one leaf from this [commands](../res/verify_leaf.sh) and here is the [result](../res/leaf.txt).

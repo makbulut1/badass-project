@@ -20,8 +20,13 @@ FROM alpine:3.19
 # tcpdump      : capture traffic from inside the router while debugging.
 RUN apk add --no-cache frr busybox tini iproute2 bridge-utils tcpdump
 
-# FRR daemons file: tells which routing daemons are enabled and their options.
-COPY configurations/router-daemons.conf /etc/frr/daemons
+# /etc/frr/daemons tells FRR which routing daemons are enabled: switch on the
+# three daemons required by the subject (BGP, OSPF, IS-IS).
+RUN sed -i \
+    -e 's/^bgpd=no/bgpd=yes/' \
+    -e 's/^ospfd=no/ospfd=yes/' \
+    -e 's/^isisd=no/isisd=yes/' \
+    /etc/frr/daemons
 
 # Each daemon reads its own config file ("traditional" profile below), so the
 # files must exist and belong to the frr user, otherwise the daemons refuse to
