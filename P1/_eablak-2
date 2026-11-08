@@ -1,0 +1,53 @@
+# **************************************************************************** #
+#  _eablak-2 : router image (GNS3 node "routeur_eablak")                       #
+#                                                                              #
+#  Build : docker build -t routeur_eablak -f P1/_eablak-2 P1/                  #
+#                                                                              #
+#  The same image is reused as VTEP in P2 and as RR / leaf in P3.              #
+#  No IP address is configured here (subject requirement); each part           #
+#  configures its interfaces with its own commented scripts.                   #
+# **************************************************************************** #
+
+FROM alpine:3.19
+
+# frr          : FRRouting, the maintained successor of Quagga/Zebra. Provides
+#                zebra (routing manager), bgpd, ospfd, isisd and vtysh (CLI).
+# busybox      : basic userland (subject requirement).
+# tini         : tiny init used as PID 1; reaps zombie processes and forwards
+#                signals so the daemons stop cleanly when GNS3 stops the node.
+# iproute2     : full "ip" command; BusyBox "ip" cannot create vxlan links (P2/P3).
+# bridge-utils : "brctl showmacs br0" to display the MAC table (P2).
+# tcpdump      : capture traffic from inside the router while debugging.
+RUN apk add --no-cache frr busybox tini iproute2 bridge-utils tcpdump
+
+# FRR daemons file: tells which routing daemons are enabled and their options.
+COPY configurations/router-daemons.conf /etc/frr/daemons
+
+# Each daemon reads its own config file ("traditional" profile below), so the
+# files must exist and belong to the frr user, otherwise the daemons refuse to
+# start. /var/run/frr holds the sockets vtysh uses to talk to the daemons.
+RUN mkdir -p /var/run/frr && \
+    touch /etc/frr/zebra.conf /etc/frr/bgpd.conf /etc/frr/ospfd.conf \
+          /etc/frr/isisd.conf /etc/frr/vtysh.conf && \
+    chown -R frr:frr /etc/frr/ /var/run/frr/
+
+# Start script (Alpine has no bash, so it must be /bin/sh):
+#   -d             run as a daemon (in the background)
+#   -F traditional one config file per daemon
+#   -A 127.0.0.1   management (vty) access only from localhost
+#   -s 90000       zebra netlink receive buffer size
+# zebra starts first: the protocol daemons register to it to install routes.
+# The script ends with a shell so GNS3's console gets a prompt.
+RUN printf '%s\n' \
+      '#!/bin/sh' \
+      '/usr/lib/frr/zebra -d -F traditional -A 127.0.0.1 -s 90000' \
+      '/usr/lib/frr/bgpd  -d -F traditional -A 127.0.0.1' \
+      '/usr/lib/frr/ospfd -d -F traditional -A 127.0.0.1' \
+      '/usr/lib/frr/isisd -d -F traditional -A 127.0.0.1' \
+      'exec /bin/sh' \
+      > /usr/lib/frr/docker-start && \
+    chmod +x /usr/lib/frr/docker-start
+
+# tini is PID 1 and runs the start script (same layout as the subject's "ps").
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["/usr/lib/frr/docker-start"]

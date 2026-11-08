@@ -73,12 +73,12 @@
                 "label": {
                     "rotation": 0,
                     "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                    "text": "routes_eablak-1",
+                    "text": "routeur_eablak",
                     "x": -29,
                     "y": -25
                 },
                 "locked": false,
-                "name": "routes_eablak-1",
+                "name": "routeur_eablak",
                 "node_id": "0db9531d-aaa0-4fe3-a486-be093f132ed7",
                 "node_type": "docker",
                 "port_name_format": "Ethernet{0}",
@@ -93,7 +93,7 @@
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "routes_eablak:latest",
+                    "image": "routeur_eablak:latest",
                     "mac_address": "02:42:b9:53:1d:00",
                     "start_command": null,
                     "usage": ""

@@ -1,0 +1,22 @@
+# **************************************************************************** #
+#  _eablak-1_host : host image (GNS3 node "host_eablak-1")                     #
+#                                                                              #
+#  Build : docker build -t host_eablak -f P1/_eablak-1_host P1/                #
+#                                                                              #
+#  A minimal end machine used as a client in every part (P1, P2, P3).          #
+#  No IP address is configured here: addresses are set per part with the      #
+#  commented scripts in P2/ and P3/ (subject: "No IP address should be         #
+#  configured by default").                                                    #
+# **************************************************************************** #
+
+# Alpine is tiny and ships BusyBox as its base userland, which already
+# satisfies the subject ("must contain at least busybox or an equivalent").
+# A fixed tag keeps the build reproducible.
+FROM alpine:3.19
+
+# busybox : explicit, even though Alpine already has it (ip, ifconfig, ping,
+#           hostname, ps ... are all BusyBox applets).
+RUN apk add --no-cache busybox
+
+# GNS3 opens a console on the container's main process: a plain shell.
+CMD ["/bin/sh"]
