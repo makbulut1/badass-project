@@ -265,7 +265,7 @@
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "routeur_eablak:latest",
+                    "image": "routes_eablak:latest",
                     "mac_address": "02:42:35:8f:39:00",
                     "start_command": null,
                     "usage": ""
@@ -308,7 +308,7 @@
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "routeur_eablak:latest",
+                    "image": "routes_eablak:latest",
                     "mac_address": "02:42:07:59:93:00",
                     "start_command": null,
                     "usage": ""
