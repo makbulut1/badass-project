@@ -1,0 +1,58 @@
+#!/bin/sh
+# **************************************************************************** #
+#  _makbulut-2_g : routeur_makbulut-2, VXLAN in GROUP (multicast) mode         #
+#                                                                              #
+#  Image : routeur_eablak (P1/_eablak-2)                                       #
+#  Run   : paste into the GNS3 console of routeur_makbulut-2                   #
+#                                                                              #
+#  Topology (subject p.8):                                                     #
+#    host_makbulut-1 -eth1- routeur_makbulut-1 -eth0-+                         #
+#                                                  Switch_makbulut             #
+#    host_makbulut-2 -eth1- routeur_makbulut-2 -eth0-+                         #
+#                                                                              #
+#  eth0 = underlay (10.1.1.0/24, the "real" network between the two VTEPs)     #
+#  eth1 = overlay  (host LAN 30.1.1.0/24, carried inside VXLAN 10)             #
+# **************************************************************************** #
+
+# Start from a clean state so the _s and _g scripts can be swapped on a
+# running router (only one vxlan10 / br0 can exist at a time).
+ip link del vxlan10 2>/dev/null
+ip link del br0 2>/dev/null
+
+# --- Underlay -----------------------------------------------------------------
+# IP of this VTEP on the switch side. VXLAN packets (UDP 4789) are sent and
+# received through this address.
+ip addr replace 10.1.1.2/24 dev eth0
+ip link set eth0 up
+
+# --- Bridge -------------------------------------------------------------------
+# br0 is a virtual L2 switch inside the router: it joins the host port (eth1)
+# and the VXLAN tunnel (vxlan10) into the same broadcast domain, so host-1 and
+# host-2 behave as if they were on the same cable.
+ip link add br0 type bridge
+ip link set br0 up
+
+# --- VXLAN (VTEP) -------------------------------------------------------------
+#   id 10        VNI (VXLAN Network Identifier) required by the subject
+#   dstport 4789 IANA VXLAN UDP port (Linux default is 8472)
+#   dev eth0     underlay interface used to send the encapsulated packets
+#   group        DYNAMIC multicast mode: no peer is configured. The VTEP joins
+#                the multicast group 239.1.1.1 (IGMP) on eth0 and sends BUM
+#                frames to it; every VTEP in the group receives them. The
+#                remote MAC <-> VTEP IP mappings are then learned from the
+#                received traffic (flood & learn), so new VTEPs only need to
+#                join the same group.
+ip link add vxlan10 type vxlan id 10 dstport 4789 group 239.1.1.1 dev eth0
+ip link set vxlan10 up
+
+# --- Bridge ports -------------------------------------------------------------
+# Host side and tunnel side in the same bridge. No IP on eth1: the router is
+# only a L2 tunnel endpoint for the hosts.
+ip link set eth1 up
+ip link set eth1 master br0
+ip link set vxlan10 master br0
+
+# Checks:
+#   ip -d link show vxlan10     -> "vxlan id 10 ... group 239.1.1.1"
+#   brctl showmacs br0          -> MAC table (local = host side, remote = learned via VXLAN)
+#   bridge fdb show dev vxlan10 -> MAC -> remote VTEP IP

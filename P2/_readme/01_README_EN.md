@@ -44,7 +44,7 @@ Create your VTEP machines, connect them with IP addresses. Connect your host mac
 <img 
 src="../_images/static/03_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../static/eablak1-g.sh">Routeur-1</a></p>
+<p><a href="../_makbulut-1_s">Routeur-1</a></p>
 </td>
 
 
@@ -52,7 +52,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/04_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../static/eablak2-g.sh">Routeur-2</a></p>
+<p><a href="../_makbulut-2_s">Routeur-2</a></p>
 </td>
 
 </tr>
@@ -61,7 +61,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/05_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../static/host_eablak-1.sh">Host-1</a></p>
+<p><a href="../_makbulut-1_host">Host-1</a></p>
 </td>
 
 
@@ -69,7 +69,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/static/06_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../static/host_eablak-2.sh">Host-2</a></p>
+<p><a href="../_makbulut-2_host">Host-2</a></p>
 </td>
 
 </tr>
@@ -150,7 +150,7 @@ Create your VTEP machines, with multicast mode (group 239.1.1.1) and connect you
 <img 
 src="../_images/multi/00_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../multicast/eablak1-g.sh">Routeur-1</a></p>
+<p><a href="../_makbulut-1_g">Routeur-1</a></p>
 </td>
 
 
@@ -158,7 +158,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/multi/01_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../multicast/eablak2-g.sh">Routeur-2</a></p>
+<p><a href="../_makbulut-2_g">Routeur-2</a></p>
 </td>
 
 </tr>
@@ -167,7 +167,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/multi/02_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../multicast/host_eablak-1.sh">Host-1</a></p>
+<p><a href="../_makbulut-1_host">Host-1</a></p>
 </td>
 
 
@@ -175,7 +175,7 @@ width="100%" style="; border-radius:12px;">
 <img 
 src="../_images/multi/03_image.png" 
 width="100%" style="; border-radius:12px;">
-<p><a href="../multicast/host_eablak-2.sh">Host-2</a></p>
+<p><a href="../_makbulut-2_host">Host-2</a></p>
 </td>
 
 </tr>
